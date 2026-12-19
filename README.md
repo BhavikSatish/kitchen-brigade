@@ -49,10 +49,15 @@ Tip: run the main session on your strongest model at high effort; it is the Head
 Every stack-specific detail (opening the editor or dev server, test command, what only one agent may use at a time, git ignore and large-file rules) lives in the **Project profile** section of your project's `CLAUDE.md`. Unity comes with a profile proven on a real Unity 6 project on Windows. For any other stack, kickoff researches a draft and marks each line *to verify*; milestone M00 checks them on your machine.
 
 ## Update or remove
+To get a newer version, remove the marketplace and add it again. A plain `/plugin marketplace update` is refused for this repo right now (a Claude Code safety check can't confirm it; see below). Removing the marketplace also uninstalls the plugin, so install it again:
 ```
-/plugin marketplace update kitchen-brigade
-/plugin uninstall kitchen@kitchen-brigade
+/plugin marketplace remove kitchen-brigade
+/plugin marketplace add BhavikSatish/kitchen-brigade
+/plugin install kitchen@kitchen-brigade
 ```
+To remove it: `/plugin uninstall kitchen@kitchen-brigade`.
+
+Why: this repo uses git's newer SHA-256 format. Installing works, but Claude Code's update check doesn't confirm such repos yet. If you see an "SSH host key" message during an update, it's the fallback attempt and can be ignored.
 
 ## Changing the plugin
 Edit the files under `plugins/kitchen/`, run `claude plugin validate plugins/kitchen --strict`, and bump `version` in `plugins/kitchen/.claude-plugin/plugin.json`. Installed copies only update when the version changes.
