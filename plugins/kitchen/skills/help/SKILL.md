@@ -26,4 +26,4 @@ Show the reference below to the user as written. Then add one line: if `docs/CUR
 
 **Also say**: "idea: …" adds it to the backlog; "why is X like this?" is answered from `docs/DECISIONS.md`.
 
-**The brigade**: you talk to the Head Chef (the main session). It hands tickets to `cook` (Sonnet, builds), `prep` (Haiku, repetitive work) and `sous-chef` (Opus, reviews). Only the Chef commits, and nothing is pushed without your yes.
+**The brigade**: you talk to the Head Chef (the main session). It hands tickets to `kitchen:cook` (Sonnet, builds), `kitchen:prep` (Haiku, repetitive work) and `kitchen:sous-chef` (Opus, reviews). Only the Chef commits, and nothing is pushed without your yes.

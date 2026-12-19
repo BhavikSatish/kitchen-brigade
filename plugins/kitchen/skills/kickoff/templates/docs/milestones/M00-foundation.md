@@ -12,7 +12,7 @@
 - [ ] **M00-T04** Verify the Project profile on this machine: open and close the editor or dev server, build, run the tests. Fix each *to verify* line or mark it proven.
 - [ ] **M00-T05** Folder layout from the profile ("Where things go").
 - [ ] **M00-T06** One trivial test passes through the profile's test command (proves the test loop works).
-- [ ] **M00-T07** Dry-run the brigade: `prep` checks every link in `docs/`, `sous-chef` (effort low) reviews the last commit read-only; both report their tools.
+- [ ] **M00-T07** Dry-run the brigade: `kitchen:prep` checks every link in `docs/`, `kitchen:sous-chef` (effort low) reviews the last commit read-only; both report their tools.
 {{MORE_TASKS}}
 
 ## Notes

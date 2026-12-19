@@ -6,5 +6,6 @@
   "homepage": "https://github.com/BhavikSatish/kitchen-brigade",
   "repository": "https://github.com/BhavikSatish/kitchen-brigade",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["workflow", "planning", "subagents", "documentation", "unity"]
 }

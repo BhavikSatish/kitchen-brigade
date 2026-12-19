@@ -8,7 +8,7 @@ argument-hint: "[task ID, e.g. M02-T03]"
 
 Task: $ARGUMENTS (empty = the task just finished in this conversation; ask if unclear)
 
-Do every step; never skip one. You may give `prep` the drafting of steps 1–4 with exact notes, but you check its work and you commit.
+Do every step; never skip one. You may give `kitchen:prep` the drafting of steps 1–4 with exact notes, but you check its work and you commit.
 
 1. **Tick the task** in its milestone file: `- [x] **Mxx-Tyy** … _Done YYYY-MM-DD: one line on what was done._` Work found on the way becomes a new task with the next free number; never renumber.
 2. **Rewrite `docs/CURRENT_STATE.md`**: the whole file, same headings, new date. If a milestone's status changed, update the table in `docs/README.md` too.

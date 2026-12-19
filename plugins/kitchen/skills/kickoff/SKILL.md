@@ -38,7 +38,7 @@ Propose `M00 Foundation` (git, the profile verified, a first build/test loop tha
 ## 4. Profile and file plan
 Write the **Project profile** (it goes into `CLAUDE.md`):
 - **Unity**: read `profiles/unity.md` and fill in its `<placeholders>` (detect or ask for the editor version and path). Keep the rest as written; it is proven on a real project.
-- **Any other stack**: write the same headings: Stack · Opening and closing · Build and test · Where things go · Stations · Git ignore and large files · Known traps. Research them yourself, or give the research to the `cook` agent as a ticket. Mark every line you haven't run on this machine *to verify*, and add an M00 task to verify it.
+- **Any other stack**: write the same headings: Stack · Opening and closing · Build and test · Where things go · Stations · Git ignore and large files · Known traps. Research them yourself, or give the research to the `kitchen:cook` agent as a ticket. Mark every line you haven't run on this machine *to verify*, and add an M00 task to verify it.
 - **Non-code work** (writing, research, design): name the tools and files instead, and leave out headings that don't apply.
 
 Then show the plan in one message: milestones, profile, files to create (step 5), first decisions. Use plan mode if available. Wait for approval.
@@ -67,7 +67,9 @@ Check that every relative link in the new files points to a file that exists.
 ## 6. Git
 Offer, don't assume: `git init` if there is no repo, the ignore and large-file rules from the profile, and a first commit `M00: kickoff - CLAUDE.md and docs`. Tick any M00 task this finishes before committing. If the user wants a remote, explain the steps, or create it only after their explicit yes. Never push without their yes.
 
-**Team setup (offer).** Ask whether to write `.claude/settings.json` so collaborators get the same setup. Merge into an existing file and never change a key the user has set without asking. Include `model` / `effortLevel` only if the user wants the Head Chef default:
+## 7. Team setup (always ask; optional)
+Ask with AskUserQuestion. Don't skip the question, and don't write the file without a yes. Explain in one line: the file is only useful if other people will work in this project, or if the user wants this project to always open on the Head Chef model. A solo user can say no, and nothing else changes.
+If yes, write `.claude/settings.json`. It is shared through git, unlike `.claude/settings.local.json`. Merge into an existing file and never change a key the user has set without asking. Include `model` / `effortLevel` only if the user wants the Head Chef default:
 ```json
 {
   "model": "opus",
@@ -80,5 +82,5 @@ Offer, don't assume: `git init` if there is no repo, the ignore and large-file r
 ```
 Tell the user that collaborators accept the folder's trust dialog, then run `/plugin install kitchen@kitchen-brigade` once.
 
-## 7. Hand over
+## 8. Hand over
 In a few lines: what was created; that every session starts by reading `docs/CURRENT_STATE.md`; that `/kitchen:next-task` proposes the first task. Recommend running the main session (the Head Chef) on the strongest model at high effort.

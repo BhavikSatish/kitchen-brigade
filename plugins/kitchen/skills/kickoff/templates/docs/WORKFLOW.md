@@ -29,9 +29,9 @@ A brigade of subagents from the `kitchen` plugin. The session you talk to is alw
 | Role | Model / effort | Does | May not |
 |---|---|---|---|
 | **Head Chef** (main session) | strongest model, high effort | Plans with you, writes tickets, hands out stations, integrates, final verification, close-out, commits, asks before push | — |
-| **Sous Chef** (`sous-chef`) | Opus, medium by default; **high** for design and architecture reviews, **low** for quick checks | Reviews every Cook/Prep result against `CLAUDE.md`, `DECISIONS.md` and cited sources; designs tricky pieces when asked | Edit files, use a station, commit |
-| **Cook** (`cook`) | Sonnet, medium | One well-defined ticket: code + tests, content, config; research with citations into `docs/reference/` | Touch files outside its ticket, use a station it wasn't handed, edit close-out docs, commit |
-| **Prep** (`prep`) | Haiku, low | Clearly defined, repetitive work: close-out drafts from the Chef's notes, ticking tasks, boilerplate from a table, renames, searches, link checks | Design decisions, stations, web, commit |
+| **Sous Chef** (`kitchen:sous-chef`) | Opus, medium by default; **high** for design and architecture reviews, **low** for quick checks | Reviews every Cook/Prep result against `CLAUDE.md`, `DECISIONS.md` and cited sources; designs tricky pieces when asked | Edit files, use a station, commit |
+| **Cook** (`kitchen:cook`) | Sonnet, medium | One well-defined ticket: code + tests, content, config; research with citations into `docs/reference/` | Touch files outside its ticket, use a station it wasn't handed, edit close-out docs, commit |
+| **Prep** (`kitchen:prep`) | Haiku, low | Clearly defined, repetitive work: close-out drafts from the Chef's notes, ticking tasks, boilerplate from a table, renames, searches, link checks | Design decisions, stations, web, commit |
 
 Kitchen rules:
 1. **Plan first, always**: see step 2 of the loop.

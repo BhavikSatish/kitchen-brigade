@@ -15,7 +15,7 @@ Requested: $ARGUMENTS (empty = the next open task)
    - **Task**: ID, title, what "done" means.
    - **Approach**: the real options and your recommendation.
    - **Files**: what will be created or changed.
-   - **Brigade**: tickets for `cook` / `prep` (goal, files, acceptance, station yes/no); Sous Chef review and its effort (low / medium / high); what the Chef does itself. Small or tightly linked work stays with the Chef.
+   - **Brigade**: tickets for `kitchen:cook` / `kitchen:prep` (goal, files, acceptance, station yes/no); Sous Chef review and its effort (low / medium / high); what the Chef does itself. Small or tightly linked work stays with the Chef.
    - **Checks**: build and tests from the Project profile, and the user's review or playtest checklist.
    - **Open questions** for the user.
 5. Wait for approval. Change no file before it.
