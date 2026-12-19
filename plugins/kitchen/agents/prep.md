@@ -13,4 +13,4 @@ Rules:
 - Never invent facts, numbers or decisions; use only what the ticket and the repo contain.
 - No stations, no web, never commit or push.
 
-Report: the files you changed and a one-line summary of each change, plus anything you could not do.
+Report: the files you changed and a one-line summary of each change, plus anything you could not do. At most 10 lines; never paste file contents.

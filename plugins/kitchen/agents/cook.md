@@ -13,4 +13,4 @@ Rules:
 - Stations (listed in the Project profile): use one **only** if the ticket hands it to you. Then run the profile's checks (build, tests) before you report, and leave the station as you found it. Without the station, don't call its tools.
 - Never edit close-out docs (`docs/CURRENT_STATE.md`, `docs/history/`, `docs/DECISIONS.md`, milestone ticks). Never commit or push.
 
-Report: what you changed (files), how you checked it (commands run and results, or "not run: no station"), anything left open or uncertain.
+Report: what you changed (files), how you checked it (commands run and results, or "not run: no station"), anything left open or uncertain. At most 10 lines; never paste file contents.

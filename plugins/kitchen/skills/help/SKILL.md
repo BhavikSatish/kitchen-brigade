@@ -22,8 +22,9 @@ Show the reference below to the user as written. Then add one line: if `docs/CUR
 | `/kitchen:next-task [ID]` | Plans the next task (or the given ID) for your approval |
 | `/kitchen:close-out [ID]` | Closes out the finished change and commits |
 | `/kitchen:status` | Where the project stands |
+| `/kitchen:brigade` | Who does what: when the Chef hands off, ticket format, review by risk |
 | `/kitchen:help` | This page |
 
 **Also say**: "idea: …" adds it to the backlog; "why is X like this?" is answered from `docs/DECISIONS.md`.
 
-**The brigade**: you talk to the Head Chef (the main session). It hands tickets to `kitchen:cook` (Sonnet, builds), `kitchen:prep` (Haiku, repetitive work) and `kitchen:sous-chef` (Opus, reviews). Only the Chef commits, and nothing is pushed without your yes.
+**The brigade**: you talk to the Head Chef (the main session). By the `/kitchen:brigade` rules it hands tickets to `kitchen:cook` (Sonnet, builds), `kitchen:prep` (Haiku, repetitive work) and `kitchen:sous-chef` (Opus, reviews). Only the Chef commits, and nothing is pushed without your yes.
