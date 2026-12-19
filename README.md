@@ -15,19 +15,20 @@ A Claude Code plugin, **`kitchen`**, for a plan-first way of working with Claude
 | `cook` | Sonnet | one well-defined ticket: code + tests, or cited research |
 | `prep` | Haiku | repetitive, clearly defined work |
 
-- **Six skills:**
+- **Seven skills:**
 
 | Command | Does |
 |---|---|
-| `/kitchen:kickoff [idea]` | Interviews you, plans milestones with you, writes `CLAUDE.md` + `docs/` and a Project profile for your stack, offers git setup |
+| `/kitchen:kickoff [idea]` | Interviews you, plans milestones with you, writes `CLAUDE.md` + `docs/` and a Project profile for your stack, offers version control setup |
+| `/kitchen:join` | Joins you to a team project: your personal notes, your row, the next free task |
 | `/kitchen:next-task [ID]` | Proposes the next task as a plan for you to approve |
-| `/kitchen:close-out [ID]` | Runs the close-out and commits, then asks before pushing |
+| `/kitchen:close-out [ID]` | Runs the close-out and saves the change, then asks before sharing |
 | `/kitchen:status` | Where the project stands, in a few lines |
 | `/kitchen:brigade` | Who does what: when the Chef hands off, ticket format, review by risk |
 | `/kitchen:help` | One-screen cheat sheet: the loop, the commands, what to say |
 
 ## Before you install
-Read a plugin before you install it: plugins run with your permissions. This one is only Markdown (three agents and six skills in [`plugins/kitchen/`](plugins/kitchen/)). No hooks, no MCP servers, no scripts.
+Read a plugin before you install it: plugins run with your permissions. This one is only Markdown (three agents and seven skills in [`plugins/kitchen/`](plugins/kitchen/)). No hooks, no MCP servers, no scripts.
 
 ## Install
 In Claude Code:
@@ -43,10 +44,12 @@ In Claude Code:
 
 Tip: run the main session on your strongest model at high effort; it is the Head Chef. Forgot how it works? `/kitchen:help`.
 
-**Working with others:** kickoff can write a `.claude/settings.json` for your project. When a collaborator opens and trusts the folder, the kitchen marketplace is registered for them; they run `/plugin install kitchen@kitchen-brigade` once.
+**Working with others:** tell kickoff it's a team project. It adds `docs/TEAM.md` (sync first, claim tasks with `@name`, conflict-safe docs, file locks) and writes a `.claude/settings.json`; when a teammate opens and trusts the folder, the kitchen marketplace is registered for them. They run `/plugin install kitchen@kitchen-brigade` once, then `/kitchen:join`, which keeps their personal preferences in their own `CLAUDE.local.md` (never shared).
 
 ## Stacks
-Every stack-specific detail (opening the editor or dev server, test command, what only one agent may use at a time, git ignore and large-file rules) lives in the **Project profile** section of your project's `CLAUDE.md`. Unity comes with a profile proven on a real Unity 6 project on Windows. For any other stack, kickoff researches a draft and marks each line *to verify*; milestone M00 checks them on your machine.
+Every stack-specific detail (opening the editor or dev server, test command, what only one agent may use at a time, version control commands) lives in the **Project profile** section of your project's `CLAUDE.md`. Unity comes with a profile proven on a real Unity 6 project on Windows. For any other stack, kickoff researches a draft and marks each line *to verify*; milestone M00 checks them on your machine.
+
+**Version control:** tested with git (GitHub). Other tools (Perforce, Diversion, Unity Version Control…) aren't tested with this plugin yet; kickoff can draft their commands from their docs, each marked *to verify*.
 
 ## Update or remove
 To get a newer version, remove the marketplace and add it again. A plain `/plugin marketplace update` is refused for this repo right now (a Claude Code safety check can't confirm it; see below). Removing the marketplace also uninstalls the plugin, so install it again:

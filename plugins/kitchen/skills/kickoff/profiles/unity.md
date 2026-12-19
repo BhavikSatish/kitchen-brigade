@@ -31,10 +31,11 @@ Assemblies: Runtime → Core; Tests → Core + Runtime; Core never references Ru
 ### Stations
 - **The Unity editor** (through the MCP): one agent at a time, the Chef by default. The holder finishes compile, console and tests before handing it back.
 
-### Git ignore and large files
+### Version control (git: add the lines from profiles/git.md)
 - Editor settings: Asset Serialization = Force Text; Version Control = Visible Meta Files. Commit every `.meta` file.
 - `.gitignore`: `/[Ll]ibrary/ /[Tt]emp/ /[Oo]bj/ /[Bb]uild/ /[Bb]uilds/ /[Ll]ogs/ /[Uu]ser[Ss]ettings/ /[Mm]emoryCaptures/ /[Rr]ecordings/`; IDE files `.vs/ .idea/ .vscode/ *.csproj *.unityproj *.sln *.suo *.user *.userprefs *.pidb *.booproj *.svd *.pdb *.mdb *.opendb *.VC.db`; build output `*.apk *.aab sysinfo.txt crashlytics-buildid.txt`.
 - `.gitattributes`: first `* text=auto eol=lf` (Unity writes LF; this stops false "modified" files on Windows). Then Git LFS (`git lfs install --local`, leaves global git config alone), one line each `<pattern> filter=lfs diff=lfs merge=lfs -text` for `*.png *.jpg *.jpeg *.tga *.tif *.tiff *.psd *.exr *.hdr *.fbx *.obj *.blend *.dae *.3ds *.max *.ma *.mb *.wav *.ogg *.mp3 *.aif *.aiff *.flac *.mp4 *.mov *.ttf *.otf *.dll *.so`; add `*.raw *.r16` for terrain heightmaps.
+- Team projects: lock scenes (`*.unity`), prefabs (`*.prefab`) and binary assets before editing (`git lfs lock`) *to verify*.
 - Optional later: UnityYAMLMerge as the merge driver for scenes and prefabs (only useful once branches get merged).
 
 ### Proven patterns (use when they fit)

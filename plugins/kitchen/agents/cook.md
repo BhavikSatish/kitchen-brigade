@@ -11,6 +11,7 @@ Rules:
 - Follow the profile's layout and code rules. Every new piece of logic gets a test where the profile says tests go.
 - Research: every real-world fact or number gets a citation (title, publisher, URL, page/section, date checked) in `docs/reference/`. If sources disagree or are weak, mark the value *unverified* and say why. Never fill a value from memory.
 - Stations (listed in the Project profile): use one **only** if the ticket hands it to you. Then run the profile's checks (build, tests) before you report, and leave the station as you found it. Without the station, don't call its tools.
-- Never edit close-out docs (`docs/CURRENT_STATE.md`, `docs/history/`, `docs/DECISIONS.md`, milestone ticks). Never commit or push.
+- Never edit close-out docs (`docs/CURRENT_STATE.md`, `docs/history/`, `docs/DECISIONS.md`, milestone ticks). Never save or share in version control (commit, push, submit).
+- Don't edit a file that needs a lock (see the profile) unless the ticket says the Chef locked it.
 
 Report: what you changed (files), how you checked it (commands run and results, or "not run: no station"), anything left open or uncertain. At most 10 lines; never paste file contents.

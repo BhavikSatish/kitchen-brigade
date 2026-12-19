@@ -8,8 +8,8 @@ argument-hint: "[task ID, e.g. M02-T03]"
 
 Requested: $ARGUMENTS (empty = the next open task)
 
-1. Read `CLAUDE.md`, `docs/CURRENT_STATE.md` and the active milestone file it points to, plus the `docs/DECISIONS.md` entries the task touches. Skip `docs/history/` unless you need past detail.
-2. Pick the task: the one asked for, else "Next task" in `CURRENT_STATE.md`, else the first unticked task of the active milestone. If the milestone is finished, say so and propose detailing the next one with the user.
+1. Read `CLAUDE.md`, `docs/CURRENT_STATE.md` and the active milestone file it points to, plus the `docs/DECISIONS.md` entries the task touches. Skip `docs/history/` unless you need past detail. If `docs/TEAM.md` exists: sync first (ask if there are unsaved changes).
+2. Pick the task: the one asked for, else "Next task" in `CURRENT_STATE.md`, else the first unticked task of the active milestone. If the milestone is finished, say so and propose detailing the next one with the user. Skip tasks claimed by someone else (`@name`).
 3. If `CURRENT_STATE.md` has a "First, in a new session" item, raise it first.
 4. Present the plan (plan mode if available):
    - **Task**: ID, title, what "done" means.
@@ -18,4 +18,4 @@ Requested: $ARGUMENTS (empty = the next open task)
    - **Brigade**: decide with the kitchen:brigade rules (load them if they aren't loaded): one line per piece with who does it and why, tickets in its format, review level by risk. "All Chef" is often right.
    - **Checks**: build and tests from the Project profile, and the user's review or playtest checklist.
    - **Open questions** for the user.
-5. Wait for approval. Change no file before it.
+5. Wait for approval. Change no file before it. Team: after approval, claim the task (add `@you`), save the claim and ask to share it before building.

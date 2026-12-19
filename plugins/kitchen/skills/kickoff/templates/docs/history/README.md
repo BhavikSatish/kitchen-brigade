@@ -14,4 +14,4 @@ One file per month, append-only. If a month passes ~400 lines, split it into `YY
 - Test or review result, if any
 - Brigade: Chef only (or e.g. cook ×1, sous-chef low)
 ```
-Find the matching commit with `git log --grep "M02-T03"`.
+Find a task's changes with the profile's "Find a task's changes" command. Team projects end the title with ` · @name`.

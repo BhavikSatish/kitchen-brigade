@@ -16,11 +16,11 @@ The user's idea: $ARGUMENTS
 - Plan first: write nothing until the user approves the plan (step 4).
 - Don't ask what the user already told you, here or earlier in the conversation.
 - Never overwrite a file. If `CLAUDE.md` or `docs/` exists, read it, tell the user, and plan a merge (add sections, keep their content).
-- Never create a remote repository or push without the user's yes.
+- Never create a remote repository or share (push, submit) without the user's yes.
 - Plain English, short sentences: the docs are read by the user and by every future session.
 
 ## 1. Look around
-Read what is there: root files, any README, `CLAUDE.md`, `docs/`, project or package files, `git status`. Note the stack you can see.
+Read what is there: root files, any README, `CLAUDE.md`, `docs/`, project or package files, version control status. Note the stack you can see.
 
 ## 2. Interview
 Use AskUserQuestion, at most 4 questions per round, 2–3 rounds. Cover:
@@ -30,15 +30,16 @@ Use AskUserQuestion, at most 4 questions per round, 2–3 rounds. Cover:
 4. **Who does what**: what the user does (decide, review, playtest, write, draw…) and what Claude does.
 5. **Real-world facts**: does it depend on facts that must be right (data, rules, specs, prices)? Those get cited sources in `docs/reference/`.
 6. **Stations**: anything only one agent may use at a time (an editor, a dev server, a device, a database, a browser profile).
-7. **Git**: existing repo? Remote host? (Pushing always needs their yes.)
+7. **Version control and team**: which tool (git, e.g. with GitHub, is the tested default; other tools aren't tested with this plugin yet), an existing repo or server, and the host. Solo or team? For a team: who else, and who approves plans and reviews changes. (Sharing always needs the user's yes.)
 
 ## 3. Plan milestones together
-Propose `M00 Foundation` (git, the profile verified, a first build/test loop that works), then `M01…Mnn`, each with a **Goal** and **Done when**. Give M00 and M01 tasks with IDs `Mxx-Tyy`. Later milestones get only a goal for now; their tasks come when they start. Ideas that don't fit go to the backlog. Revise with the user until they approve.
+Propose `M00 Foundation` (version control, the profile verified, a first build/test loop that works), then `M01…Mnn`, each with a **Goal** and **Done when**. Give M00 and M01 tasks with IDs `Mxx-Tyy`. Later milestones get only a goal for now; their tasks come when they start. Ideas that don't fit go to the backlog. Revise with the user until they approve.
 
 ## 4. Profile and file plan
 Write the **Project profile** (it goes into `CLAUDE.md`):
 - **Unity**: read `profiles/unity.md` and fill in its `<placeholders>` (detect or ask for the editor version and path). Keep the rest as written; it is proven on a real project.
-- **Any other stack**: write the same headings: Stack · Opening and closing · Build and test · Where things go · Stations · Git ignore and large files · Known traps. Research them yourself, or give the research to the `kitchen:cook` agent as a ticket. Mark every line you haven't run on this machine *to verify*, and add an M00 task to verify it.
+- **Any other stack**: write the same headings: Stack · Opening and closing · Build and test · Where things go · Stations · Version control · Known traps. Research them yourself, or give the research to the `kitchen:cook` agent as a ticket. Mark every line you haven't run on this machine *to verify*, and add an M00 task to verify it.
+- **Version control**: for git, copy `profiles/git.md` into the profile and fill it in. Any other tool isn't tested with this plugin yet: say so, research the same lines with sources, and mark every one *to verify*.
 - **Non-code work** (writing, research, design): name the tools and files instead, and leave out headings that don't apply.
 
 Then show the plan in one message: milestones, profile, files to create (step 5), first decisions. Use plan mode if available. Wait for approval.
@@ -58,18 +59,22 @@ Copy each template, replace every `{{PLACEHOLDER}}`, delete the template comment
 | `templates/docs/milestones/BACKLOG.md` | `docs/milestones/BACKLOG.md` |
 | `templates/docs/history/README.md` | `docs/history/README.md` |
 | (entry format in that README) | `docs/history/YYYY-MM.md` with the first entry, `Kickoff · Project plan and docs` |
+| `templates/docs/TEAM.md` | `docs/TEAM.md`, team projects only, with "Who is who" filled in |
+| `templates/CLAUDE.local.template.md` | `CLAUDE.local.md` for the user running kickoff, team projects only |
 | `templates/docs/reference/README.md` | `docs/reference/README.md`. Only if the project has real-world facts; otherwise drop its row from `docs/README.md` and its rule from `CLAUDE.md`. |
+
+Team: add a `## Who is on what` section (table: Person · Task · Since) to `docs/CURRENT_STATE.md`, and the TEAM.md row to `docs/README.md`.
 
 Log the first decisions in `docs/DECISIONS.md`: D-001 goal and quality bar, D-002 the stack, D-003 this way of working, plus any other choice from the interview. Each gets why and what was rejected.
 
 Check that every relative link in the new files points to a file that exists.
 
-## 6. Git
-Offer, don't assume: `git init` if there is no repo, the ignore and large-file rules from the profile, and a first commit `M00: kickoff - CLAUDE.md and docs`. Tick any M00 task this finishes before committing. If the user wants a remote, explain the steps, or create it only after their explicit yes. Never push without their yes.
+## 6. Version control
+Offer, don't assume: set up version control as the profile says (git: `git init`, ignore and large-file rules), and save a first change `M00: kickoff - CLAUDE.md and docs`. Team: add `CLAUDE.local.md` to the ignore rules first. Tick any M00 task this finishes before saving. A remote or server only with the user's explicit yes. Never share (push, submit) without their yes.
 
 ## 7. Team setup (always ask; optional)
-Ask with AskUserQuestion. Don't skip the question, and don't write the file without a yes. Explain in one line: the file is only useful if other people will work in this project, or if the user wants this project to always open on the Head Chef model. A solo user can say no, and nothing else changes.
-If yes, write `.claude/settings.json`. It is shared through git, unlike `.claude/settings.local.json`. Merge into an existing file and never change a key the user has set without asking. Include `model` / `effortLevel` only if the user wants the Head Chef default:
+Ask with AskUserQuestion. Don't skip the question, and don't write the file without a yes. Explain in one line: the file is only useful if other people will work in this project, or if the user wants this project to always open on the Head Chef model. A solo user can say no, and nothing else changes. For a team project, recommend yes.
+If yes, write `.claude/settings.json`. It is shared through version control, unlike `.claude/settings.local.json`. Merge into an existing file and never change a key the user has set without asking. Include `model` / `effortLevel` only if the user wants the Head Chef default:
 ```json
 {
   "model": "opus",
@@ -83,4 +88,4 @@ If yes, write `.claude/settings.json`. It is shared through git, unlike `.claude
 Tell the user that collaborators accept the folder's trust dialog, then run `/plugin install kitchen@kitchen-brigade` once.
 
 ## 8. Hand over
-In a few lines: what was created; that every session starts by reading `docs/CURRENT_STATE.md`; that `/kitchen:next-task` proposes the first task. Recommend running the main session (the Head Chef) on the strongest model at high effort.
+In a few lines: what was created; that every session starts by reading `docs/CURRENT_STATE.md`; that `/kitchen:next-task` proposes the first task. Recommend running the main session (the Head Chef) on the strongest model at high effort. Team: teammates install the plugin, then run `/kitchen:join`.
