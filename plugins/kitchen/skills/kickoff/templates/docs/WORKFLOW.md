@@ -1,0 +1,57 @@
+# Working pipeline
+
+Roles: **Claude** {{CLAUDE_ROLE}}, as a small team (see [The kitchen](#the-kitchen)). **You** {{USER_ROLE}}.
+<!-- e.g. Claude "does most of the work: code, tests and editor work"; You "decide, review and playtest — only you can judge whether it feels right" -->
+
+## The loop
+1. **Session start**: Claude reads `CLAUDE.md` → `docs/CURRENT_STATE.md` → the active milestone file, then says which task is next.
+2. **Pick a task** by ID (e.g. `M02-T03`), or say "next task" (`/kitchen:next-task`).
+   - **Every** request gets a plan first (plan mode): options, recommendation, open questions. Nothing is built until you approve it.
+3. **Build** a small vertical slice: the logic and its test first, then the parts that need a station (see the Project profile in `CLAUDE.md`).
+4. **Verify**: Claude runs the profile's build and test checks and fixes what fails. Then Claude gives you a short **review checklist**: what to do, what to look for.
+5. **Your feedback**: reply in this format so it can be acted on directly:
+   > **Did:** what you did
+   > **Happened:** what you saw
+   > **Expected:** what should have happened
+6. **Close-out after every change** (never skipped; `/kitchen:close-out`):
+   - [ ] tick the task in its milestone file
+   - [ ] rewrite `docs/CURRENT_STATE.md`
+   - [ ] append an entry to `docs/history/YYYY-MM.md`
+   - [ ] add any decision to `docs/DECISIONS.md`
+   - [ ] git commit, message starts with the task ID: `M02-T03: short summary`
+   - Push only when you say so: Claude asks after each close-out.
+7. **Real-world facts**: every fact or number about the real world goes in `docs/reference/` with its source. No source → marked *unverified* and not treated as final.
+8. **Long sessions**: when the conversation gets long, Claude does the close-out and you start a fresh session. The docs carry the state; nothing is lost.
+
+## The kitchen
+A brigade of subagents from the `kitchen` plugin. The session you talk to is always the Head Chef.
+
+| Role | Model / effort | Does | May not |
+|---|---|---|---|
+| **Head Chef** (main session) | strongest model, high effort | Plans with you, writes tickets, hands out stations, integrates, final verification, close-out, commits, asks before push | — |
+| **Sous Chef** (`sous-chef`) | Opus, medium by default; **high** for design and architecture reviews, **low** for quick checks | Reviews every Cook/Prep result against `CLAUDE.md`, `DECISIONS.md` and cited sources; designs tricky pieces when asked | Edit files, use a station, commit |
+| **Cook** (`cook`) | Sonnet, medium | One well-defined ticket: code + tests, content, config; research with citations into `docs/reference/` | Touch files outside its ticket, use a station it wasn't handed, edit close-out docs, commit |
+| **Prep** (`prep`) | Haiku, low | Clearly defined, repetitive work: close-out drafts from the Chef's notes, ticking tasks, boilerplate from a table, renames, searches, link checks | Design decisions, stations, web, commit |
+
+Kitchen rules:
+1. **Plan first, always**: see step 2 of the loop.
+2. **Tickets**: the Chef gives each agent a written ticket: goal, the exact files it may touch, acceptance (which checks must pass), station yes/no. Two agents never touch the same file.
+3. **One agent per station**: a station is anything only one agent may use at a time (listed in the Project profile). The Chef holds them by default and hands one out per ticket; the holder finishes its checks before handing it back.
+4. **The pass**: nothing reaches you until the Sous Chef has reviewed it and the Chef has verified it (the profile's build and test checks).
+5. **Only the Chef commits**; pushing still needs your yes.
+6. **Sources**: the Cook cites every real-world fact; the Sous Chef checks the citations before they are used.
+7. **When to split work**: only independent tickets run in parallel. Small or tightly linked tasks stay with the Chef: each subagent starts cold and costs tokens.
+
+The Chef sets the Sous Chef's effort per ticket as listed above; that per-call choice is part of these instructions.
+
+## Useful phrases
+| You say | Claude does |
+|---|---|
+| "next task" or `/kitchen:next-task` | Reads state, proposes the next open task as a plan |
+| "status" or `/kitchen:status` | Summarises where the project stands |
+| "close out" or `/kitchen:close-out` | Runs step 6 now |
+| "idea: …" | Adds it to `milestones/BACKLOG.md` |
+| "why is X like this?" | Checks `DECISIONS.md` first |
+
+## Task IDs
+`Mxx-Tyy`: milestone number, task number. New tasks found mid-milestone get the next free number; never renumber.

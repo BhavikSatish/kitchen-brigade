@@ -1,0 +1,12 @@
+{
+  "name": "kitchen-brigade",
+  "owner": { "name": "BhavikSatish", "url": "https://github.com/BhavikSatish" },
+  "metadata": { "description": "A plan-first way of working with Claude Code, packaged as the kitchen plugin." },
+  "plugins": [
+    {
+      "name": "kitchen",
+      "source": "./plugins/kitchen",
+      "description": "Plan-first working method: docs that carry state between sessions, a close-out after every change, and a kitchen brigade of subagents."
+    }
+  ]
+}

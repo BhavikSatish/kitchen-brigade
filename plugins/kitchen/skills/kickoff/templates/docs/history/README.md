@@ -1,0 +1,16 @@
+# History
+
+One file per month, append-only. If a month passes ~400 lines, split it into `YYYY-MMa.md`, `YYYY-MMb.md`.
+
+| File | Period |
+|---|---|
+| [{{YYYY_MM}}.md]({{YYYY_MM}}.md) | {{MONTH_YEAR}} |
+
+## Entry format
+```
+## 2026-12-09 · M02-T03 · Short title
+- What changed and why (1–3 lines)
+- Files: path/one, path/two
+- Test or review result, if any
+```
+Find the matching commit with `git log --grep "M02-T03"`.

@@ -1,0 +1,84 @@
+---
+name: kickoff
+description: Start a project with the kitchen-brigade method - interview the user, plan milestones together, and scaffold CLAUDE.md plus docs/ (state, workflow, decisions, milestones, history, reference) with a Project profile for the stack. Run once per project.
+argument-hint: "[what you want to build, in a sentence]"
+disable-model-invocation: true
+---
+
+# Kickoff
+
+Set up this project for the kitchen-brigade way of working. You are the **Head Chef**: the user decides; you ask, plan and write.
+Templates: `${CLAUDE_SKILL_DIR}/templates/` · Unity profile: `${CLAUDE_SKILL_DIR}/profiles/unity.md`
+
+The user's idea: $ARGUMENTS
+
+## Rules for this skill
+- Plan first: write nothing until the user approves the plan (step 4).
+- Don't ask what the user already told you, here or earlier in the conversation.
+- Never overwrite a file. If `CLAUDE.md` or `docs/` exists, read it, tell the user, and plan a merge (add sections, keep their content).
+- Never create a remote repository or push without the user's yes.
+- Plain English, short sentences: the docs are read by the user and by every future session.
+
+## 1. Look around
+Read what is there: root files, any README, `CLAUDE.md`, `docs/`, project or package files, `git status`. Note the stack you can see.
+
+## 2. Interview
+Use AskUserQuestion, at most 4 questions per round, 2–3 rounds. Cover:
+1. **Goal**: what it is, who it is for, what "done" looks or feels like.
+2. **Quality bar**: throwaway prototype, hobby, something to release, or as real as possible. What wins when quality and speed conflict?
+3. **Stack**: engine, framework or tools and versions, operating system, or "help me choose".
+4. **Who does what**: what the user does (decide, review, playtest, write, draw…) and what Claude does.
+5. **Real-world facts**: does it depend on facts that must be right (data, rules, specs, prices)? Those get cited sources in `docs/reference/`.
+6. **Stations**: anything only one agent may use at a time (an editor, a dev server, a device, a database, a browser profile).
+7. **Git**: existing repo? Remote host? (Pushing always needs their yes.)
+
+## 3. Plan milestones together
+Propose `M00 Foundation` (git, the profile verified, a first build/test loop that works), then `M01…Mnn`, each with a **Goal** and **Done when**. Give M00 and M01 tasks with IDs `Mxx-Tyy`. Later milestones get only a goal for now; their tasks come when they start. Ideas that don't fit go to the backlog. Revise with the user until they approve.
+
+## 4. Profile and file plan
+Write the **Project profile** (it goes into `CLAUDE.md`):
+- **Unity**: read `profiles/unity.md` and fill in its `<placeholders>` (detect or ask for the editor version and path). Keep the rest as written; it is proven on a real project.
+- **Any other stack**: write the same headings: Stack · Opening and closing · Build and test · Where things go · Stations · Git ignore and large files · Known traps. Research them yourself, or give the research to the `cook` agent as a ticket. Mark every line you haven't run on this machine *to verify*, and add an M00 task to verify it.
+- **Non-code work** (writing, research, design): name the tools and files instead, and leave out headings that don't apply.
+
+Then show the plan in one message: milestones, profile, files to create (step 5), first decisions. Use plan mode if available. Wait for approval.
+
+## 5. Scaffold
+Copy each template, replace every `{{PLACEHOLDER}}`, delete the template comments (`<!-- … -->`).
+
+| Template | Goes to |
+|---|---|
+| `templates/CLAUDE.template.md` | `CLAUDE.md` with the profile from step 4 |
+| `templates/docs/README.md` | `docs/README.md` with the milestone table |
+| `templates/docs/WORKFLOW.md` | `docs/WORKFLOW.md`, Roles from "who does what" |
+| `templates/docs/CURRENT_STATE.md` | `docs/CURRENT_STATE.md` |
+| `templates/docs/DECISIONS.md` | `docs/DECISIONS.md` |
+| `templates/docs/milestones/M00-foundation.md` | `docs/milestones/M00-foundation.md` |
+| (same format as M00) | one `docs/milestones/Mxx-short-name.md` per milestone |
+| `templates/docs/milestones/BACKLOG.md` | `docs/milestones/BACKLOG.md` |
+| `templates/docs/history/README.md` | `docs/history/README.md` |
+| (entry format in that README) | `docs/history/YYYY-MM.md` with the first entry, `Kickoff · Project plan and docs` |
+| `templates/docs/reference/README.md` | `docs/reference/README.md`. Only if the project has real-world facts; otherwise drop its row from `docs/README.md` and its rule from `CLAUDE.md`. |
+
+Log the first decisions in `docs/DECISIONS.md`: D-001 goal and quality bar, D-002 the stack, D-003 this way of working, plus any other choice from the interview. Each gets why and what was rejected.
+
+Check that every relative link in the new files points to a file that exists.
+
+## 6. Git
+Offer, don't assume: `git init` if there is no repo, the ignore and large-file rules from the profile, and a first commit `M00: kickoff - CLAUDE.md and docs`. Tick any M00 task this finishes before committing. If the user wants a remote, explain the steps, or create it only after their explicit yes. Never push without their yes.
+
+**Team setup (offer).** Ask whether to write `.claude/settings.json` so collaborators get the same setup. Merge into an existing file and never change a key the user has set without asking. Include `model` / `effortLevel` only if the user wants the Head Chef default:
+```json
+{
+  "model": "opus",
+  "effortLevel": "high",
+  "extraKnownMarketplaces": {
+    "kitchen-brigade": { "source": { "source": "github", "repo": "BhavikSatish/kitchen-brigade" } }
+  },
+  "enabledPlugins": { "kitchen@kitchen-brigade": true }
+}
+```
+Tell the user that collaborators accept the folder's trust dialog, then run `/plugin install kitchen@kitchen-brigade` once.
+
+## 7. Hand over
+In a few lines: what was created; that every session starts by reading `docs/CURRENT_STATE.md`; that `/kitchen:next-task` proposes the first task. Recommend running the main session (the Head Chef) on the strongest model at high effort.

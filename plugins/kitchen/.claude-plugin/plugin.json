@@ -1,0 +1,10 @@
+{
+  "name": "kitchen",
+  "version": "0.1.0",
+  "description": "Plan-first working method for any project: docs that carry state between sessions (current state, milestones, decisions, history, cited references), a close-out after every change, and a kitchen brigade of subagents (Sous Chef reviewer, Cook implementer, Prep hand).",
+  "author": { "name": "BhavikSatish", "url": "https://github.com/BhavikSatish" },
+  "homepage": "https://github.com/BhavikSatish/kitchen-brigade",
+  "repository": "https://github.com/BhavikSatish/kitchen-brigade",
+  "license": "MIT",
+  "keywords": ["workflow", "planning", "subagents", "documentation", "unity"]
+}

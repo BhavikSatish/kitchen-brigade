@@ -1,0 +1,29 @@
+---
+name: help
+description: Quick reference for the kitchen-brigade method - the loop, the commands, what to say, and the feedback format. Use when the user runs /kitchen:help or asks how the kitchen plugin works.
+---
+
+# Kitchen help
+
+Show the reference below to the user as written. Then add one line: if `docs/CURRENT_STATE.md` doesn't exist, "Start with `/kitchen:kickoff <your idea>`."; otherwise the next task from that file.
+
+**The loop**
+1. New session: Claude reads `CLAUDE.md` and `docs/CURRENT_STATE.md` and tells you the next task.
+2. Say "next task": you get a plan. Nothing is built until you approve it.
+3. Claude builds it with the brigade, checks it, and gives you a short review checklist.
+4. Reply with **Did:** … **Happened:** … **Expected:** …
+5. Say "close out": the task is ticked, state, history and decisions are updated, and the change is committed with its task ID. Claude asks before pushing.
+6. Long conversation? Close out and start a fresh session; the docs carry the state.
+
+**Commands**
+| Command | Does |
+|---|---|
+| `/kitchen:kickoff [idea]` | Sets up a project: interview, milestones, `CLAUDE.md` + `docs/` (once per project) |
+| `/kitchen:next-task [ID]` | Plans the next task (or the given ID) for your approval |
+| `/kitchen:close-out [ID]` | Closes out the finished change and commits |
+| `/kitchen:status` | Where the project stands |
+| `/kitchen:help` | This page |
+
+**Also say**: "idea: …" adds it to the backlog; "why is X like this?" is answered from `docs/DECISIONS.md`.
+
+**The brigade**: you talk to the Head Chef (the main session). It hands tickets to `cook` (Sonnet, builds), `prep` (Haiku, repetitive work) and `sous-chef` (Opus, reviews). Only the Chef commits, and nothing is pushed without your yes.

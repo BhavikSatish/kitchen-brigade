@@ -1,0 +1,47 @@
+<!-- Kickoff: copy everything below this comment into CLAUDE.md "Project profile" and fill the <placeholders>.
+Proven on Unity 6 (6000.x) on Windows, driven through an MCP server for Unity. Lines for other systems are marked *to verify*. -->
+### Stack
+Unity <VERSION> (<render pipeline>), C#. Claude drives the editor through a Unity MCP server (`<MCP_NAME>`; proven: MCP for Unity by CoplayDev, package `com.coplaydev.unity-mcp`, HTTP transport). `Packages/packages-lock.json` pins the MCP package's exact commit: update it on purpose, then re-run the M00 smoke test (console read, create/delete a GameObject, run EditMode tests).
+
+### Opening and closing Unity
+Claude may open and close the editor itself when a task needs it (or the user asks).
+- **Check** (PowerShell): `Get-Process Unity -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle`. It is loaded when the title contains `<PROJECT_FOLDER>`.
+- **Open** (PowerShell): `Start-Process "<EDITOR_PATH>" -ArgumentList '-projectPath "<PROJECT_PATH>"'` (usually `C:\Program Files\Unity\Hub\Editor\<VERSION>\Editor\Unity.exe`). macOS: `open -na "/Applications/Unity/Hub/Editor/<VERSION>/Unity.app" --args -projectPath "<PROJECT_PATH>"` *to verify*.
+  Wait until the window title contains `<PROJECT_FOLDER>` (~1 min), then until the MCP server answers, before calling MCP tools. If its tools are missing, a ToolSearch for the MCP's name reconnects.
+- **Close:** save first through the MCP (e.g. its code-execution tool: `EditorSceneManager.SaveOpenScenes(); AssetDatabase.SaveAssets();`), then close the window like the X button:
+  `$p = Get-Process Unity | Where-Object MainWindowTitle -like '*<PROJECT_FOLDER>*'; [void]$p.CloseMainWindow(); $p.WaitForExit(120000)`
+  If it does not exit, a save dialog is probably open: tell the user. **Never force-kill Unity** (`Stop-Process -Force`, `taskkill /F`, `kill -9`): it can corrupt `Library/`. Don't call `EditorApplication.Exit` through the MCP, and don't turn off an MCP safety check to make it work.
+- At the end of a task, leave the editor as the user had it (open or closed) unless they say otherwise.
+
+### Build and test
+Through the MCP: compile, read the console, run the EditMode tests (PlayMode where needed). **Verified** = compiles, console clean, all tests pass.
+
+### Where things go (`Assets/<PROJECT>/`)
+| Folder | Contents |
+|---|---|
+| `Core/` | Logic in plain C#, no MonoBehaviours; own assembly, `noEngineReferences: true` if it can live without UnityEngine |
+| `Runtime/` | Unity layer: MonoBehaviours, input, views, ScriptableObject classes |
+| `Data/` | ScriptableObject assets: tunable numbers live here, not in code |
+| `Scenes/` | Game and test scenes |
+| `Art/`, `Audio/` | Models, materials, textures / sounds |
+| `Tests/EditMode/`, `Tests/PlayMode/` | Automated tests, each in its own assembly |
+
+Assemblies: Runtime → Core; Tests → Core + Runtime; Core never references Runtime. Create assets through Unity (the MCP) so `.meta` files are made. Empty folders get a `.gitkeep`. `docs/` stays at the project root, outside `Assets/`, so Unity doesn't import it.
+
+### Stations
+- **The Unity editor** (through the MCP): one agent at a time, the Chef by default. The holder finishes compile, console and tests before handing it back.
+
+### Git ignore and large files
+- Editor settings: Asset Serialization = Force Text; Version Control = Visible Meta Files. Commit every `.meta` file.
+- `.gitignore`: `/[Ll]ibrary/ /[Tt]emp/ /[Oo]bj/ /[Bb]uild/ /[Bb]uilds/ /[Ll]ogs/ /[Uu]ser[Ss]ettings/ /[Mm]emoryCaptures/ /[Rr]ecordings/`; IDE files `.vs/ .idea/ .vscode/ *.csproj *.unityproj *.sln *.suo *.user *.userprefs *.pidb *.booproj *.svd *.pdb *.mdb *.opendb *.VC.db`; build output `*.apk *.aab sysinfo.txt crashlytics-buildid.txt`.
+- `.gitattributes`: first `* text=auto eol=lf` (Unity writes LF; this stops false "modified" files on Windows). Then Git LFS (`git lfs install --local`, leaves global git config alone), one line each `<pattern> filter=lfs diff=lfs merge=lfs -text` for `*.png *.jpg *.jpeg *.tga *.tif *.tiff *.psd *.exr *.hdr *.fbx *.obj *.blend *.dae *.3ds *.max *.ma *.mb *.wav *.ogg *.mp3 *.aif *.aiff *.flac *.mp4 *.mov *.ttf *.otf *.dll *.so`; add `*.raw *.r16` for terrain heightmaps.
+- Optional later: UnityYAMLMerge as the merge driver for scenes and prefabs (only useful once branches get merged).
+
+### Proven patterns (use when they fit)
+- **Simulation-heavy games:** advance the simulation in `FixedUpdate` (e.g. Fixed Timestep 0.01 s = 100 Hz; Maximum Allowed Timestep 0.1 s, so a freeze costs at most 10 catch-up steps). The core exposes `Advance(double dt)`, which tests call directly. Views blend the last two states in `Update` (interpolation). If some physics needs a higher rate, sub-step inside `Advance`.
+- Values that must stay exact over large ranges use `double` in the core; Unity's `float` stays in the view layer.
+
+### Known traps
+- The MCP server may download its Python dependencies when it starts and time out if the network stalls ("Local HTTP server did not become reachable"): start the server again from the MCP's Unity window, then connect.
+- Unity can stall in the background after launch until its window is brought to the front.
+- If you choose a SHA-256 git repository (`git init --object-format=sha256`), some git GUIs and `gh repo create` can't handle it yet; use the git command line when a tool fails.

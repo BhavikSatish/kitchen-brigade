@@ -1,0 +1,60 @@
+# kitchen-brigade
+
+A Claude Code plugin, **`kitchen`**, for a plan-first way of working with Claude on any project: Unity, Unreal or Godot games, web apps, or non-code work like writing and research.
+
+## What you get
+- **Plan first.** Every request is planned with you and approved before anything is built.
+- **Docs that carry the state.** `CLAUDE.md` plus `docs/`: current state (rewritten after every change), milestones with task IDs like `M02-T03`, a numbered decision log, a monthly append-only history, and real-world facts with cited sources. A new session reads `docs/CURRENT_STATE.md` and carries on where the last one stopped.
+- **A close-out after every change.** Tick the task, update state, history and decisions, commit with the task ID, and ask before pushing.
+- **A kitchen brigade of subagents:**
+
+| Role | Model | Job |
+|---|---|---|
+| Head Chef | your main session | plans with you, hands out tickets, verifies, commits |
+| `sous-chef` | Opus | read-only reviewer and design second opinion |
+| `cook` | Sonnet | one well-defined ticket: code + tests, or cited research |
+| `prep` | Haiku | repetitive, clearly defined work |
+
+- **Five skills:**
+
+| Command | Does |
+|---|---|
+| `/kitchen:kickoff [idea]` | Interviews you, plans milestones with you, writes `CLAUDE.md` + `docs/` and a Project profile for your stack, offers git setup |
+| `/kitchen:next-task [ID]` | Proposes the next task as a plan for you to approve |
+| `/kitchen:close-out [ID]` | Runs the close-out and commits, then asks before pushing |
+| `/kitchen:status` | Where the project stands, in a few lines |
+| `/kitchen:help` | One-screen cheat sheet: the loop, the commands, what to say |
+
+## Before you install
+Read a plugin before you install it: plugins run with your permissions. This one is only Markdown (three agents and five skills in [`plugins/kitchen/`](plugins/kitchen/)). No hooks, no MCP servers, no scripts.
+
+## Install
+In Claude Code:
+```
+/plugin marketplace add BhavikSatish/kitchen-brigade
+/plugin install kitchen@kitchen-brigade
+```
+
+## First steps
+1. Open Claude Code in your project folder, new or existing.
+2. Run `/kitchen:kickoff a cozy farming game in Godot 4` (or whatever you are making). Answer the questions and approve the plan.
+3. Each session: say "next task", approve the plan, review what Claude built, then "close out".
+
+Tip: run the main session on your strongest model at high effort; it is the Head Chef. Forgot how it works? `/kitchen:help`.
+
+**Working with others:** kickoff can write a `.claude/settings.json` for your project. When a collaborator opens and trusts the folder, the kitchen marketplace is registered for them; they run `/plugin install kitchen@kitchen-brigade` once.
+
+## Stacks
+Every stack-specific detail (opening the editor or dev server, test command, what only one agent may use at a time, git ignore and large-file rules) lives in the **Project profile** section of your project's `CLAUDE.md`. Unity comes with a profile proven on a real Unity 6 project on Windows. For any other stack, kickoff researches a draft and marks each line *to verify*; milestone M00 checks them on your machine.
+
+## Update or remove
+```
+/plugin marketplace update kitchen-brigade
+/plugin uninstall kitchen@kitchen-brigade
+```
+
+## Changing the plugin
+Edit the files under `plugins/kitchen/`, run `claude plugin validate plugins/kitchen --strict`, and bump `version` in `plugins/kitchen/.claude-plugin/plugin.json`. Installed copies only update when the version changes.
+
+## License
+MIT
