@@ -38,7 +38,11 @@ Propose `M00 Foundation` (version control, the profile verified, a first build/t
 ## 4. Profile and file plan
 Write the **Project profile**. It goes into `docs/PROJECT_PROFILE.md`, not `CLAUDE.md`: CLAUDE.md is loaded on every turn and by every agent, while the profile is read once per session and handed to agents line by line in tickets.
 - **Unity**: read `profiles/unity.md` and fill in its `<placeholders>` (detect or ask for the editor version and path). Keep the rest as written; it is proven on a real project.
-- **Shell**: on Windows, write every command and test in the profile for the PowerShell tool, never Bash, and say so under Stack.
+- **Shell**: on Windows, write every command and test in the profile for the PowerShell tool, never Bash, and say so under Stack. Commands and scripts run directly in the tool (`& .\tools\script.ps1`), never through a second shell (`powershell`, `pwsh`, `cmd`). List the **PowerShell-only settings** in the file plan; step 5 writes them to `.claude/settings.local.json` (per machine, not shared):
+  ```json
+  { "env": { "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1" }, "permissions": { "deny": ["Bash"] } }
+  ```
+  The deny removes the Bash tool from the main session and every agent; denying Bash also turns PowerShell off unless the `env` line is there. It removes a tool, it is not a sandbox: the rule above, not the setting, keeps commands out of a second shell.
 - **Any other stack**: write the same headings: Stack · Opening and closing · Build and test · Where things go · Stations · Version control · Known traps. Research them yourself, or give the research to the `kitchen:cook` agent as a ticket. Mark every line you haven't run on this machine *to verify*, and add an M00 task to verify it.
 - **Version control**: for git, copy `profiles/git.md` into the profile and fill it in. Any other tool isn't tested with this plugin yet: say so, research the same lines with sources, and mark every one *to verify*.
 - **Non-code work** (writing, research, design): name the tools and files instead, and leave out headings that don't apply.
@@ -53,6 +57,7 @@ Copy each template, replace every `{{PLACEHOLDER}}`, delete the template comment
 | `templates/CLAUDE.template.md` | `CLAUDE.md` |
 | `templates/docs/PROJECT_PROFILE.md` | `docs/PROJECT_PROFILE.md` with the profile from step 4 |
 | `profiles/run-tests.ps1` | `tools/run-tests.ps1`, Unity projects only |
+| PowerShell-only settings (step 4 "Shell") | `.claude/settings.local.json`, Windows only. Merge: add `"Bash"` to any existing `permissions.deny` list, keep every other key; if `CLAUDE_CODE_USE_POWERSHELL_TOOL` is already set to another value, ask first. Check version control ignores the file. Tell the user it applies from the next session. |
 | `templates/docs/README.md` | `docs/README.md` with the milestone table |
 | `templates/docs/WORKFLOW.md` | `docs/WORKFLOW.md`, Roles from "who does what" |
 | `templates/docs/CURRENT_STATE.md` | `docs/CURRENT_STATE.md` |

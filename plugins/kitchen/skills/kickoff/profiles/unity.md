@@ -16,7 +16,7 @@ Claude may open and close the editor itself when a task needs it (or the user as
 
 ### Build and test
 - **Editor open:** through the MCP: compile, read the console, run the EditMode tests (PlayMode where needed).
-- **Editor closed:** headless, with the PowerShell tool: `powershell -File tools/run-tests.ps1 [-Platform EditMode|PlayMode|All]`. It runs Unity in batchmode, prints a pass/fail summary with each failing test, and exits 0 only if every test passed. Results and logs go to `Logs/tests/`.
+- **Editor closed:** headless, directly in the PowerShell tool (never through `powershell -File` or `cmd`): `& .\tools\run-tests.ps1 [-Platform EditMode|PlayMode|All]`, from the project root (the tool's session runs with execution policy Bypass; seen on Windows 11, PowerShell 5.1). From your own terminal: `powershell -ExecutionPolicy Bypass -File tools\run-tests.ps1`. It runs Unity in batchmode, prints a pass/fail summary with each failing test, and exits 0 only if every test passed. Results and logs go to `Logs/tests/`.
 - **Verified** = compiles, console clean, all tests pass.
 
 ### Where things go (`Assets/<PROJECT>/`)

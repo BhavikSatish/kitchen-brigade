@@ -1,5 +1,6 @@
 # Runs the Unity tests headless (batchmode) and prints a summary. The editor must be closed (project lock).
-# Usage: powershell -File tools/run-tests.ps1 [-Platform EditMode|PlayMode|All]
+# Usage (Claude's PowerShell tool, directly): & .\tools\run-tests.ps1 [-Platform EditMode|PlayMode|All]
+# Usage (your own terminal): powershell -ExecutionPolicy Bypass -File tools\run-tests.ps1
 # Exit code 0 = all passed, 1 = failures or no results. Results and logs go to Logs/tests/ (git-ignored).
 # Proven on Unity 6 on Windows. Assumes the editor is installed by Unity Hub in its default folder.
 param([ValidateSet('EditMode', 'PlayMode', 'All')][string]$Platform = 'All')

@@ -28,7 +28,7 @@ A Claude Code plugin, **`kitchen`**, for a plan-first way of working with Claude
 | `/kitchen:help` | One-screen cheat sheet: the loop, the commands, what to say |
 
 ## Before you install
-Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and seven skills in [`plugins/kitchen/`](plugins/kitchen/)) plus one PowerShell template, `run-tests.ps1`, which kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. No hooks, no MCP servers.
+Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and seven skills in [`plugins/kitchen/`](plugins/kitchen/)) plus one PowerShell template, `run-tests.ps1`, which kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. No hooks, no MCP servers. On Windows, kickoff and `/kitchen:join` write a per-machine `.claude/settings.local.json` that removes the Bash tool and keeps the PowerShell tool on, so Claude and its agents run commands and tests through PowerShell. It removes a tool; it is not a sandbox.
 
 ## Install
 In Claude Code:
