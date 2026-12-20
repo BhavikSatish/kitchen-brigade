@@ -1,4 +1,4 @@
-<!-- Kickoff: for git projects, copy everything below into CLAUDE.md "Project profile" as the Version control section and fill the <placeholders>. Lines without *to verify* were used on a real project. -->
+<!-- Kickoff: for git projects, copy everything below into docs/PROJECT_PROFILE.md as the Version control section and fill the <placeholders>. Lines without *to verify* were used on a real project. -->
 ### Version control
 - **Tool:** git, hosted on <HOST, e.g. GitHub>; default branch `main`.
 - **Sync** (get the latest): `git pull --rebase --autostash` (keeps unsaved work). On a conflict: for files under `docs/`, merge by keeping both sides as `docs/TEAM.md` says, show the user the merged result, then `git rebase --continue`. For any other file, stop and tell the user. Never force anything.

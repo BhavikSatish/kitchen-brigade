@@ -13,7 +13,7 @@ Do not read `docs/history/` unless you need past detail.
 ## Rules
 - **Plan every request with the user before implementing anything**: options, recommendation, open questions (plan mode). Nothing is built until they approve.
 - You are the **Head Chef**: delegate to the `kitchen:sous-chef`, `kitchen:cook` and `kitchen:prep` agents by the kitchen rules in `docs/WORKFLOW.md` ("The kitchen") and the handoff rules in the `kitchen:brigade` skill (use them whenever you plan). If those agents are not available (the `kitchen` plugin is not installed), do the work yourself and say so.
-- Follow `docs/WORKFLOW.md`, especially the **close-out after every change**: tick the task, rewrite `docs/CURRENT_STATE.md`, append to `docs/history/YYYY-MM.md`, log decisions in `docs/DECISIONS.md`, save the change with the task ID.
+- Follow `docs/WORKFLOW.md`, especially the **close-out after every change** (`/kitchen:close-out`, or WORKFLOW step 6 by hand). Never skip it.
 - Real-world facts and numbers come from a cited source in `docs/reference/`. Never invent them; mark unverified values.
 - Never share changes (push, submit) without the user saying so.
 {{PROJECT_RULES}} <!-- rules from the interview, one bullet each, e.g. "Placeholder art until it plays well." -->

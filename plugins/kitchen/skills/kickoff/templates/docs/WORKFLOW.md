@@ -31,20 +31,17 @@ A brigade of subagents from the `kitchen` plugin. The session you talk to is alw
 | Role | Model / effort | Does | May not |
 |---|---|---|---|
 | **Head Chef** (main session) | strongest model, high effort | Plans with you, writes tickets, hands out stations, integrates, final verification, close-out, saves changes, asks before sharing | — |
-| **Sous Chef** (`kitchen:sous-chef`) | Opus, medium by default; **high** for design and architecture reviews, **low** for quick checks | Reviews results by risk (diff-only for normal code, full review for design, maths, security and sources); designs tricky pieces when asked | Edit files, use a station, commit |
+| **Sous Chef** (`kitchen:sous-chef`) | Opus; the Chef sets the effort per ticket by risk (`kitchen:brigade`) | Reviews results by risk (diff-only for normal code, full review for design, maths, security and sources); designs tricky pieces when asked | Edit files, use a station, commit |
 | **Cook** (`kitchen:cook`) | Sonnet, medium | One well-defined ticket: code + tests, content, config; research with citations into `docs/reference/` | Touch files outside its ticket, use a station it wasn't handed, edit close-out docs, commit |
 | **Prep** (`kitchen:prep`) | Haiku, low | Clearly defined, repetitive work: close-out drafts from the Chef's notes, ticking tasks, boilerplate from a table, renames, searches, link checks | Design decisions, stations, web, commit |
 
 Kitchen rules:
-1. **Plan first, always**: see step 2 of the loop.
-2. **Tickets**: the Chef gives each agent a written ticket: goal, the exact files it may touch, acceptance (which checks must pass), station yes/no. Two agents never touch the same file.
-3. **One agent per station**: a station is anything only one agent may use at a time (listed in the Project profile). The Chef holds them by default and hands one out per ticket; the holder finishes its checks before handing it back.
-4. **The pass**: nothing reaches you until the Chef has verified it (the profile's build and test checks) and, where the risk calls for it, the Sous Chef has reviewed it.
-5. **Only the Chef saves changes to version control**; sharing still needs your yes.
-6. **Sources**: the Cook cites every real-world fact; the Sous Chef checks the citations before they are used.
-7. **Who does what**: decided per task by the `kitchen:brigade` rules: the Chef keeps small or tightly linked work, and hands off only where it saves tokens or time. Every plan says who does what and why.
-
-The Chef sets the Sous Chef's effort per ticket as listed above; that per-call choice is part of these instructions.
+1. **Tickets**: the Chef gives each agent a written ticket: goal, the exact files it may touch, acceptance (which checks must pass), station yes/no. Two agents never touch the same file.
+2. **One agent per station**: a station is anything only one agent may use at a time (listed in the Project profile). The Chef holds them by default and hands one out per ticket; the holder finishes its checks before handing it back.
+3. **The pass**: nothing reaches you until the Chef has verified it (the profile's build and test checks) and, where the risk calls for it, the Sous Chef has reviewed it.
+4. **Only the Chef saves changes to version control**; sharing still needs your yes.
+5. **Sources**: the Cook cites every real-world fact; the Sous Chef checks the citations before they are used.
+6. **Who does what**: decided per task by the `kitchen:brigade` rules: the Chef keeps small or tightly linked work, and hands off only where it saves tokens or time. Every plan says who does what and why. The Chef sets the Sous Chef's effort per ticket by those rules; that per-call choice is part of these instructions.
 
 ## Useful phrases
 | You say | Claude does |

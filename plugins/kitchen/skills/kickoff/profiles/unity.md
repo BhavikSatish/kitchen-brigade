@@ -1,7 +1,8 @@
-<!-- Kickoff: copy everything below this comment into CLAUDE.md "Project profile" and fill the <placeholders>.
+<!-- Kickoff: copy everything below this comment into docs/PROJECT_PROFILE.md and fill the <placeholders>. Copy run-tests.ps1 (next to this file) to tools/run-tests.ps1.
 Proven on Unity 6 (6000.x) on Windows, driven through an MCP server for Unity. Lines for other systems are marked *to verify*. -->
 ### Stack
 Unity <VERSION> (<render pipeline>), C#. Claude drives the editor through a Unity MCP server (`<MCP_NAME>`; proven: MCP for Unity by CoplayDev, package `com.coplaydev.unity-mcp`, HTTP transport). `Packages/packages-lock.json` pins the MCP package's exact commit: update it on purpose, then re-run the M00 smoke test (console read, create/delete a GameObject, run EditMode tests).
+**Shell:** every command and test runs with the PowerShell tool, never Bash (Git Bash rewrites arguments that start with `/`, and some Windows setups block it).
 
 ### Opening and closing Unity
 Claude may open and close the editor itself when a task needs it (or the user asks).
@@ -14,7 +15,9 @@ Claude may open and close the editor itself when a task needs it (or the user as
 - At the end of a task, leave the editor as the user had it (open or closed) unless they say otherwise.
 
 ### Build and test
-Through the MCP: compile, read the console, run the EditMode tests (PlayMode where needed). **Verified** = compiles, console clean, all tests pass.
+- **Editor open:** through the MCP: compile, read the console, run the EditMode tests (PlayMode where needed).
+- **Editor closed:** headless, with the PowerShell tool: `powershell -File tools/run-tests.ps1 [-Platform EditMode|PlayMode|All]`. It runs Unity in batchmode, prints a pass/fail summary with each failing test, and exits 0 only if every test passed. Results and logs go to `Logs/tests/`.
+- **Verified** = compiles, console clean, all tests pass.
 
 ### Where things go (`Assets/<PROJECT>/`)
 | Folder | Contents |
@@ -29,7 +32,7 @@ Through the MCP: compile, read the console, run the EditMode tests (PlayMode whe
 Assemblies: Runtime → Core; Tests → Core + Runtime; Core never references Runtime. Create assets through Unity (the MCP) so `.meta` files are made. Empty folders get a `.gitkeep`. `docs/` stays at the project root, outside `Assets/`, so Unity doesn't import it.
 
 ### Stations
-- **The Unity editor** (through the MCP): one agent at a time, the Chef by default. The holder finishes compile, console and tests before handing it back.
+- **The Unity editor** (through the MCP): one agent at a time, the Chef by default. The holder finishes compile, console and tests before handing it back. `tools/run-tests.ps1` also needs the project to itself (editor closed), so it is part of this station.
 
 ### Version control (git: add the lines from profiles/git.md)
 - Editor settings: Asset Serialization = Force Text; Version Control = Visible Meta Files. Commit every `.meta` file.
