@@ -58,6 +58,10 @@ To get a newer version, remove the marketplace and add it again. A plain `/plugi
 /plugin marketplace add BhavikSatish/kitchen-brigade
 /plugin install kitchen@kitchen-brigade
 ```
+Two things to know:
+- **It uninstalls the plugin from every project**, not just the one you are in. Install it again in each project that uses it: in a terminal, from that project's folder, run `claude plugin install kitchen@kitchen-brigade --scope project`.
+- **From a terminal, run the remove without `--scope`** (`claude plugin marketplace remove kitchen-brigade`). With `--scope user` the old copy stays on disk, and the add quietly reuses it, so you keep the old version. Check the result with `claude plugin details kitchen@kitchen-brigade`.
+
 To remove it: `/plugin uninstall kitchen@kitchen-brigade`.
 
 Why: this repo uses git's newer SHA-256 format. Installing works, but Claude Code's update check doesn't confirm such repos yet. If you see an "SSH host key" message during an update, it's the fallback attempt and can be ignored.
