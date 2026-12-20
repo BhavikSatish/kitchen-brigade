@@ -19,6 +19,4 @@ Do not read `docs/history/` unless you need past detail.
 {{PROJECT_RULES}} <!-- rules from the interview, one bullet each, e.g. "Placeholder art until it plays well." -->
 
 ## Project profile
-Everything specific to this stack. Lines marked *to verify* haven't been tried on this machine yet; M00 checks them.
-
-{{PROFILE}}
+Stack details (opening and closing, build and test, stations, version control, known traps) are in `docs/PROJECT_PROFILE.md`. Read it once per session, the first time you plan or build, and not again unless the conversation was compacted. Give agents only the lines their ticket needs.

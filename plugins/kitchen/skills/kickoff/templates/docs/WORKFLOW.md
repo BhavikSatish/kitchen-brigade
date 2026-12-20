@@ -7,7 +7,7 @@ Roles: **Claude** {{CLAUDE_ROLE}}, as a small team (see [The kitchen](#the-kitch
 1. **Session start**: Claude reads `CLAUDE.md` → `docs/CURRENT_STATE.md` → the active milestone file, then says which task is next.
 2. **Pick a task** by ID (e.g. `M02-T03`), or say "next task" (`/kitchen:next-task`).
    - **Every** request gets a plan first (plan mode): options, recommendation, open questions. Nothing is built until you approve it.
-3. **Build** a small vertical slice: the logic and its test first, then the parts that need a station (see the Project profile in `CLAUDE.md`).
+3. **Build** a small vertical slice: the logic and its test first, then the parts that need a station (see the Project profile, `docs/PROJECT_PROFILE.md`).
 4. **Verify**: Claude runs the profile's build and test checks and fixes what fails. Then Claude gives you a short **review checklist**: what to do, what to look for.
 5. **Your feedback**: reply in this format so it can be acted on directly:
    > **Did:** what you did

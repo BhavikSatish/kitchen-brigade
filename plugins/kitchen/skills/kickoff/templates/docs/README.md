@@ -3,6 +3,7 @@
 | File | What it is | When it changes |
 |---|---|---|
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Where the project is right now and what's next | Rewritten after every change |
+| [PROJECT_PROFILE.md](PROJECT_PROFILE.md) | Stack details: editor, build and test, stations, version control, traps | When the setup changes |
 | [WORKFLOW.md](WORKFLOW.md) | How we work together (you + Claude) | When the process changes |
 | [DECISIONS.md](DECISIONS.md) | Why things are the way they are | When a decision is made |
 | [milestones/](milestones/) | One file per milestone with a task checklist | Task ticked when done |

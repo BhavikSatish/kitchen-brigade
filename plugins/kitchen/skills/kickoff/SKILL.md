@@ -36,7 +36,7 @@ Use AskUserQuestion, at most 4 questions per round, 2–3 rounds. Cover:
 Propose `M00 Foundation` (version control, the profile verified, a first build/test loop that works), then `M01…Mnn`, each with a **Goal** and **Done when**. Give M00 and M01 tasks with IDs `Mxx-Tyy`. Later milestones get only a goal for now; their tasks come when they start. Ideas that don't fit go to the backlog. Revise with the user until they approve.
 
 ## 4. Profile and file plan
-Write the **Project profile** (it goes into `CLAUDE.md`):
+Write the **Project profile**. It goes into `docs/PROJECT_PROFILE.md`, not `CLAUDE.md`: CLAUDE.md is loaded on every turn and by every agent, while the profile is read once per session and handed to agents line by line in tickets.
 - **Unity**: read `profiles/unity.md` and fill in its `<placeholders>` (detect or ask for the editor version and path). Keep the rest as written; it is proven on a real project.
 - **Any other stack**: write the same headings: Stack · Opening and closing · Build and test · Where things go · Stations · Version control · Known traps. Research them yourself, or give the research to the `kitchen:cook` agent as a ticket. Mark every line you haven't run on this machine *to verify*, and add an M00 task to verify it.
 - **Version control**: for git, copy `profiles/git.md` into the profile and fill it in. Any other tool isn't tested with this plugin yet: say so, research the same lines with sources, and mark every one *to verify*.
@@ -49,7 +49,8 @@ Copy each template, replace every `{{PLACEHOLDER}}`, delete the template comment
 
 | Template | Goes to |
 |---|---|
-| `templates/CLAUDE.template.md` | `CLAUDE.md` with the profile from step 4 |
+| `templates/CLAUDE.template.md` | `CLAUDE.md` |
+| `templates/docs/PROJECT_PROFILE.md` | `docs/PROJECT_PROFILE.md` with the profile from step 4 |
 | `templates/docs/README.md` | `docs/README.md` with the milestone table |
 | `templates/docs/WORKFLOW.md` | `docs/WORKFLOW.md`, Roles from "who does what" |
 | `templates/docs/CURRENT_STATE.md` | `docs/CURRENT_STATE.md` |

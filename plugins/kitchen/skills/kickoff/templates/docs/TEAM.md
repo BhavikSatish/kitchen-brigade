@@ -1,6 +1,6 @@
 # Working as a team
 
-Several people work on {{PROJECT}}, each with their own Claude session. These rules keep work from colliding. The version control commands are in the Project profile in `CLAUDE.md`.
+Several people work on {{PROJECT}}, each with their own Claude session. These rules keep work from colliding. The version control commands are in the Project profile (`docs/PROJECT_PROFILE.md`).
 
 ## Who is who
 | Person | Role | Approves plans for |

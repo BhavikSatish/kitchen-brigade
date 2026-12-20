@@ -24,11 +24,14 @@ Keep the work when any of these hold:
 
 Run tickets in parallel only when they touch different files and no shared station: two or three at a time at most.
 
+## The Project profile: read once
+Stack details live in the Project profile (`docs/PROJECT_PROFILE.md`, or the "Project profile" section of `CLAUDE.md` in older projects). Read it once per session, the first time you plan or build; it then stays in your context, so don't read it again unless the conversation was compacted. Agents start cold: put only the profile lines a ticket needs (station, test command, code rules) in its Context, so they don't read the whole file.
+
 ## The ticket: short and complete
 Give the agent what it needs so it doesn't explore:
 ```
 Goal: <one sentence>
-Context: <the 3–6 facts and file paths it needs; decisions that apply (D-nnn)>
+Context: <the 3–6 facts and file paths it needs, incl. the profile lines that apply; decisions that apply (D-nnn)>
 Files: <exact files it may create or change>
 Don't: <what to leave alone>
 Acceptance: <the exact check that must pass, or what the answer must contain>
