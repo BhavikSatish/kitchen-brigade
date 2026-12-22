@@ -1,6 +1,6 @@
 # Current state
 
-_Last updated: {{DATE}} · rewrite this whole file after every change_
+_Last updated: {{DATE}} · rewrite this whole file after every change, and keep it under about 6,000 characters: it is read in every session, and details belong in the history_
 
 ## Active
 - **Milestone:** [M00 Foundation](milestones/M00-foundation.md), not started.

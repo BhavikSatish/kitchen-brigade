@@ -32,7 +32,8 @@ Claude may open and close the editor itself when a task needs it (or the user as
 Assemblies: Runtime → Core; Tests → Core + Runtime; Core never references Runtime. Create assets through Unity (the MCP) so `.meta` files are made. Empty folders get a `.gitkeep`. `docs/` stays at the project root, outside `Assets/`, so Unity doesn't import it.
 
 ### Stations
-- **The Unity editor** (through the MCP): one agent at a time, the Chef by default. The holder finishes compile, console and tests before handing it back. `tools/run-tests.ps1` also needs the project to itself (editor closed), so it is part of this station.
+- **The Unity editor** (through the MCP): the Chef only, because the other agents have no MCP tools.
+- **Headless tests** (`tools/run-tests.ps1`): one agent at a time, and only while the editor is closed. The Chef can hand this to a Cook, who finishes the tests before handing it back.
 
 ### Version control (git: add the lines from profiles/git.md)
 - Editor settings: Asset Serialization = Force Text; Version Control = Visible Meta Files. Commit every `.meta` file.

@@ -1,5 +1,5 @@
 {
-  "description": "At session start, checks whether a newer kitchen version exists. Claude asks before updating anything.",
+  "description": "Checks for a newer kitchen version at session start (Claude asks before updating), and suggests a fresh session when a conversation gets long.",
   "hooks": {
     "SessionStart": [
       {
@@ -8,6 +8,17 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/update-check.js\" check \"${CLAUDE_PLUGIN_DATA}\"; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-watch.js\" \"${CLAUDE_PLUGIN_DATA}\"; exit 0",
             "timeout": 10
           }
         ]

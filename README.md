@@ -37,6 +37,7 @@ Then start a new session: the new version loads there. If you installed the plug
 | `cook` | Sonnet | one well-defined ticket: code + tests, or cited research |
 | `prep` | Haiku | repetitive, clearly defined work |
 
+- **Built to save tokens:** every turn re-reads the whole conversation, so Claude offers a fresh session when it gets long, reads only the part of a long document or PDF it needs, and shows a reviewer the whole change in one result. The Cook carries only the tools it uses.
 - **Eight skills:**
 
 | Command | Does |
@@ -51,7 +52,7 @@ Then start a new session: the new version loads there. If you installed the plug
 | `/kitchen:help` | One-screen cheat sheet: the loop, the commands, what to say |
 
 ## Before you install
-Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and eight skills in [`plugins/kitchen/`](plugins/kitchen/)) plus two scripts. `run-tests.ps1` is a template that kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. `update-check.js` runs when a session starts: it reads this plugin's version number from GitHub and sends nothing about you or your project. After "No, don't ask again" it stops contacting GitHub. No MCP servers. The `sous-chef` reviewer is told never to change anything, but it has shell access (it needs `git diff`), so that is an instruction, not a lock. On Windows, kickoff and `/kitchen:join` write a per-machine `.claude/settings.local.json` that removes the Bash tool and keeps the PowerShell tool on, so Claude and its agents run commands and tests through PowerShell. It removes a tool; it is not a sandbox.
+Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and eight skills in [`plugins/kitchen/`](plugins/kitchen/)) plus five scripts. `run-tests.ps1` is a template that kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. `update-check.js` runs when a session starts: it reads this plugin's version number from GitHub and sends nothing about you or your project. After "No, don't ask again" it stops contacting GitHub. `session-watch.js` runs on each message: it reads the size of the current conversation from Claude Code's own file on your machine and sends nothing anywhere. `read-doc.js` and `review-diff.js` only read files when Claude calls them. No MCP servers. The `sous-chef` reviewer is told never to change anything, but it has shell access (it needs `git diff`), so that is an instruction, not a lock. On Windows, kickoff and `/kitchen:join` write a per-machine `.claude/settings.local.json` that removes the Bash tool and keeps the PowerShell tool on, so Claude and its agents run commands and tests through PowerShell. It removes a tool; it is not a sandbox.
 
 ## Install
 In Claude Code:
@@ -86,7 +87,7 @@ Good to know:
 - **From 0.4.2 or older**, update once by hand: [see the steps](#on-042-or-older-update-once-by-hand).
 - **If an update is refused**, reinstall: `claude plugin marketplace remove kitchen-brigade` (without `--scope`, or the old copy stays), then the two commands under [Install](#install). This uninstalls the plugin from every project, so install it again in each one.
 - "No" and reminders count for all your projects. "Yes" updates the project you are in; others ask when you open them.
-- The check needs [Node.js](https://nodejs.org) 18 or newer. Without it you aren't asked, and `/kitchen:update` still works for updating.
+- The scripts need [Node.js](https://nodejs.org) 20 or newer. Without it you aren't asked about updates or long conversations, and Claude reads documents and changes the ordinary way. `/kitchen:update` still works for updating.
 - Updates change the plugin, not the files kickoff already copied into your project. The changelog says when to edit those by hand.
 - Uninstalling the plugin everywhere also clears your answer.
 
@@ -94,10 +95,12 @@ To remove it: `/plugin uninstall kitchen@kitchen-brigade`.
 
 ## Changing the plugin
 1. Edit the files under `plugins/kitchen/`.
-2. Run `node tests/update-check.test.js` and `claude plugin validate plugins/kitchen --strict`.
+2. Run `node tests/update-check.test.js`, `node tests/tools.test.js` and `claude plugin validate plugins/kitchen --strict`.
 3. Try it in a real session: `claude --plugin-dir plugins/kitchen`.
 4. Add the release to `CHANGELOG.md`, including what existing projects should edit by hand.
 5. Bump `version` in `plugins/kitchen/.claude-plugin/plugin.json`, then push. The new version number is what makes Claude ask users to update, so a push without it disturbs nobody.
+
+**Adding a tool:** `node scripts/agent-report.js <project folder>` shows where the tokens went in a real project (counts only, on your machine). Add a tool only when several runs show the same repeated work, give it one small test, and remove it if later reports show it unused.
 
 To undo a bad release, revert it and bump the version again: users are only offered higher numbers.
 

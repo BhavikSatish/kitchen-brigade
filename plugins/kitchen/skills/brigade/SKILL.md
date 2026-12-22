@@ -12,7 +12,7 @@ Keep the work when any of these hold:
 - It is small: roughly under 50 changed lines, or a few minutes of work. Writing the ticket would cost about as much.
 - It is tightly linked to this conversation: the user's feedback, decisions being made, back-and-forth.
 - The approach is still unclear or exploratory.
-- It needs the station over and over while you iterate.
+- It needs the station over and over while you iterate, or a station that works through MCP tools (such as the Unity editor): the Cook has file, shell and web tools only.
 
 ## Hand off when it pays
 | Hand to | When | What it saves |
@@ -27,11 +27,18 @@ Run tickets in parallel only when they touch different files and no shared stati
 ## The Project profile: read once
 Stack details live in the Project profile (`docs/PROJECT_PROFILE.md`, or the "Project profile" section of `CLAUDE.md` in older projects). Read it once per session, the first time you plan or build; it then stays in your context, so don't read it again unless the conversation was compacted. Agents start cold: put only the profile lines a ticket needs (station, test command, code rules) in its Context, so they don't read the whole file.
 
+## Fewer turns, smaller reads
+Every turn re-reads the whole conversation, so in a long session an extra turn costs more than almost anything it fetches.
+- Make independent reads, searches, edits and checks together in one turn.
+- Don't read a long document or a PDF whole. `node "${CLAUDE_PLUGIN_ROOT}/tools/read-doc.js" <file>` gives its outline with line ranges; add `--section "heading"`, `--find "text"` or, for PDFs, `--pages 3-5`.
+- `node "${CLAUDE_PLUGIN_ROOT}/tools/review-diff.js" [paths]` shows a whole git change in one result, new files included (`--commit <id>` for a saved one).
+- Close out and offer a fresh session at a natural break, before the conversation gets long.
+
 ## The ticket: short and complete
 Give the agent what it needs so it doesn't explore:
 ```
 Goal: <one sentence>
-Context: <the 3–6 facts and file paths it needs, incl. the profile lines that apply; decisions that apply (D-nnn)>
+Context: <the 3–6 facts and file paths it needs, incl. the profile lines that apply; decisions that apply (D-nnn); for a long document, the heading or lines to read>
 Files: <exact files it may create or change>
 Don't: <what to leave alone>
 Acceptance: <the exact check that must pass, or what the answer must contain>

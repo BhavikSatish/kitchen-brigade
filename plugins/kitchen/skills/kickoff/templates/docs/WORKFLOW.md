@@ -21,7 +21,8 @@ Roles: **Claude** {{CLAUDE_ROLE}}, as a small team (see [The kitchen](#the-kitch
    - [ ] save the change (the profile's Version control), message starts with the task ID: `M02-T03: short summary`
    - Sharing (push, submit) only when you say so: Claude asks after each close-out.
 7. **Real-world facts**: every fact or number about the real world goes in `docs/reference/` with its source. No source → marked *unverified* and not treated as final.
-8. **Long sessions**: when the conversation gets long, Claude does the close-out and you start a fresh session. The docs carry the state; nothing is lost.
+8. **Long sessions**: every turn re-reads the whole conversation, so long ones cost the most. When it gets long, Claude offers a close-out and you start a fresh session. The docs carry the state; nothing is lost.
+9. **Fewer turns**: Claude makes independent reads, searches and checks together, and reads only the part of a long document it needs.
 
 Team project? The extra rules are in `docs/TEAM.md`.
 
@@ -37,7 +38,7 @@ A brigade of subagents from the `kitchen` plugin. The session you talk to is alw
 
 Kitchen rules:
 1. **Tickets**: the Chef gives each agent a written ticket: goal, the exact files it may touch, acceptance (which checks must pass), station yes/no. Two agents never touch the same file.
-2. **One agent per station**: a station is anything only one agent may use at a time (listed in the Project profile). The Chef holds them by default and hands one out per ticket; the holder finishes its checks before handing it back.
+2. **One agent per station**: a station is anything only one agent may use at a time (listed in the Project profile). The Chef holds them by default and hands one out per ticket; the holder finishes its checks before handing it back. Stations that work through MCP tools stay with the Chef.
 3. **The pass**: nothing reaches you until the Chef has verified it (the profile's build and test checks) and, where the risk calls for it, the Sous Chef has reviewed it.
 4. **Only the Chef saves changes to version control**; sharing still needs your yes.
 5. **Sources**: the Cook cites every real-world fact; the Sous Chef checks the citations before they are used.

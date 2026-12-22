@@ -1,6 +1,6 @@
 # Reference
 
-Real-world facts the project depends on, each with its source. One file per topic (e.g. `rules.md`, `specs.md`, `glossary.md`); list each file below.
+Real-world facts the project depends on, each with its source. One file per topic (e.g. `rules.md`, `specs.md`, `glossary.md`); list each file below. Give each part its own heading, at most about 40 lines apart, so one part can be read without the rest.
 
 | File | Topic |
 |---|---|

@@ -13,7 +13,7 @@ Show the reference below to the user as written. Then add one line: if `docs/CUR
 3. Claude builds it with the brigade, checks it, and gives you a short review checklist.
 4. Reply with **Did:** … **Happened:** … **Expected:** …
 5. Say "close out": the task is ticked, state, history and decisions are updated, and the change is saved with its task ID. Claude asks before sharing it (push, submit).
-6. Long conversation? Close out and start a fresh session; the docs carry the state.
+6. Long conversation? Claude offers a close-out and a fresh session: every turn re-reads the whole conversation, and the docs carry the state.
 
 **Commands**
 | Command | Does |
