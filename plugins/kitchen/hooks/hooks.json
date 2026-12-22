@@ -1,0 +1,17 @@
+{
+  "description": "At session start, checks whether a newer kitchen version exists. Claude asks before updating anything.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/update-check.js\" check \"${CLAUDE_PLUGIN_DATA}\"; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

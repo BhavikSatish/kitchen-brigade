@@ -24,6 +24,7 @@ Show the reference below to the user as written. Then add one line: if `docs/CUR
 | `/kitchen:close-out [ID]` | Closes out the finished change and saves it |
 | `/kitchen:status` | Where the project stands |
 | `/kitchen:brigade` | Who does what: when the Chef hands off, ticket format, review by risk |
+| `/kitchen:update` | Updates this plugin, or changes its update reminders |
 | `/kitchen:help` | This page |
 
 **Also say**: "idea: …" adds it to the backlog; "why is X like this?" is answered from `docs/DECISIONS.md`.

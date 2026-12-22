@@ -33,7 +33,7 @@ A brigade of subagents from the `kitchen` plugin. The session you talk to is alw
 | **Head Chef** (main session) | strongest model, high effort | Plans with you, writes tickets, hands out stations, integrates, final verification, close-out, saves changes, asks before sharing | — |
 | **Sous Chef** (`kitchen:sous-chef`) | Opus; the Chef sets the effort per ticket by risk (`kitchen:brigade`) | Reviews results by risk (diff-only for normal code, full review for design, maths, security and sources); designs tricky pieces when asked | Edit files, use a station, commit |
 | **Cook** (`kitchen:cook`) | Sonnet, medium | One well-defined ticket: code + tests, content, config; research with citations into `docs/reference/` | Touch files outside its ticket, use a station it wasn't handed, edit close-out docs, commit |
-| **Prep** (`kitchen:prep`) | Haiku, low | Clearly defined, repetitive work: close-out drafts from the Chef's notes, ticking tasks, boilerplate from a table, renames, searches, link checks | Design decisions, stations, web, commit |
+| **Prep** (`kitchen:prep`) | Haiku, low | Clearly defined, repetitive work: close-out drafts from the Chef's notes, ticking tasks, boilerplate from a table, renaming text across files, searches, link checks | Design decisions, stations, web, commit |
 
 Kitchen rules:
 1. **Tickets**: the Chef gives each agent a written ticket: goal, the exact files it may touch, acceptance (which checks must pass), station yes/no. Two agents never touch the same file.

@@ -2,6 +2,28 @@
 
 A Claude Code plugin, **`kitchen`**, for a plan-first way of working with Claude on any project: Unity, Unreal or Godot games, web apps, or non-code work like writing and research.
 
+## On 0.4.2 or older? Update once by hand
+Versions before 0.5.0 can't tell you about updates, so you need to do this one yourself. From 0.5.0 on, Claude asks you when there is a new version. To see your version, run `claude plugin list` in a terminal.
+
+**Let Claude do it.** Open Claude Code in a project that uses the plugin and paste this:
+```
+Update my kitchen plugin (kitchen@kitchen-brigade) and nothing else. From this project's folder, run these one at a time, and stop and show me the error if one fails:
+1. git -C "$HOME/.claude/plugins/marketplaces/kitchen-brigade" fetch --unshallow
+   (if it says the repository is already complete, that is fine: carry on)
+2. claude plugin marketplace update kitchen-brigade
+3. claude plugin update kitchen@kitchen-brigade
+Don't update, remove or reinstall any other plugin or marketplace. Then tell me the old and new version, and remind me to start a new session.
+```
+
+**Or do it yourself.** In PowerShell, or a macOS or Linux terminal, from the project's folder:
+```
+git -C "$HOME/.claude/plugins/marketplaces/kitchen-brigade" fetch --unshallow
+claude plugin marketplace update kitchen-brigade
+claude plugin update kitchen@kitchen-brigade
+```
+
+Then start a new session: the new version loads there. If you installed the plugin in several projects, run only the last command in each of the others. If the update is refused, see [Update or remove](#update-or-remove).
+
 ## What you get
 - **Plan first.** Every request is planned with you and approved before anything is built.
 - **Docs that carry the state.** `CLAUDE.md` plus `docs/`: current state (rewritten after every change), milestones with task IDs like `M02-T03`, a numbered decision log, a monthly append-only history, and real-world facts with cited sources. A new session reads `docs/CURRENT_STATE.md` and carries on where the last one stopped.
@@ -15,7 +37,7 @@ A Claude Code plugin, **`kitchen`**, for a plan-first way of working with Claude
 | `cook` | Sonnet | one well-defined ticket: code + tests, or cited research |
 | `prep` | Haiku | repetitive, clearly defined work |
 
-- **Seven skills:**
+- **Eight skills:**
 
 | Command | Does |
 |---|---|
@@ -25,10 +47,11 @@ A Claude Code plugin, **`kitchen`**, for a plan-first way of working with Claude
 | `/kitchen:close-out [ID]` | Runs the close-out and saves the change, then asks before sharing |
 | `/kitchen:status` | Where the project stands, in a few lines |
 | `/kitchen:brigade` | Who does what: when the Chef hands off, ticket format, review by risk |
+| `/kitchen:update` | Updates this plugin, or changes its update reminders |
 | `/kitchen:help` | One-screen cheat sheet: the loop, the commands, what to say |
 
 ## Before you install
-Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and seven skills in [`plugins/kitchen/`](plugins/kitchen/)) plus one PowerShell template, `run-tests.ps1`, which kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. No hooks, no MCP servers. On Windows, kickoff and `/kitchen:join` write a per-machine `.claude/settings.local.json` that removes the Bash tool and keeps the PowerShell tool on, so Claude and its agents run commands and tests through PowerShell. It removes a tool; it is not a sandbox.
+Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and eight skills in [`plugins/kitchen/`](plugins/kitchen/)) plus two scripts. `run-tests.ps1` is a template that kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. `update-check.js` runs when a session starts: it reads this plugin's version number from GitHub and sends nothing about you or your project. After "No, don't ask again" it stops contacting GitHub. No MCP servers. The `sous-chef` reviewer is told never to change anything, but it has shell access (it needs `git diff`), so that is an instruction, not a lock. On Windows, kickoff and `/kitchen:join` write a per-machine `.claude/settings.local.json` that removes the Bash tool and keeps the PowerShell tool on, so Claude and its agents run commands and tests through PowerShell. It removes a tool; it is not a sandbox.
 
 ## Install
 In Claude Code:
@@ -52,22 +75,31 @@ Every stack-specific detail (opening the editor or dev server, test command, wha
 **Version control:** tested with git (GitHub). Other tools (Perforce, Diversion, Unity Version Control…) aren't tested with this plugin yet; kickoff can draft their commands from their docs, each marked *to verify*.
 
 ## Update or remove
-To get a newer version, remove the marketplace and add it again. A plain `/plugin marketplace update` is refused for this repo right now (a Claude Code safety check can't confirm it; see below). Removing the marketplace also uninstalls the plugin, so install it again:
-```
-/plugin marketplace remove kitchen-brigade
-/plugin marketplace add BhavikSatish/kitchen-brigade
-/plugin install kitchen@kitchen-brigade
-```
-Two things to know:
-- **It uninstalls the plugin from every project**, not just the one you are in. Install it again in each project that uses it: in a terminal, from that project's folder, run `claude plugin install kitchen@kitchen-brigade --scope project`.
-- **From a terminal, run the remove without `--scope`** (`claude plugin marketplace remove kitchen-brigade`). With `--scope user` the old copy stays on disk, and the add quietly reuses it, so you keep the old version. Check the result with `claude plugin details kitchen@kitchen-brigade`.
+When a newer version exists, Claude asks you once at the start of a session:
+- **Yes, update**: updates this plugin and nothing else. The new version loads in your next session.
+- **Remind me in 24 hours**, or **Remind me later** and you say when.
+- **No, don't ask again**: it never asks again, for any version.
+
+Run `/kitchen:update` to update whenever you like, whatever you answered. What changed is in [CHANGELOG.md](CHANGELOG.md).
+
+Good to know:
+- **From 0.4.2 or older**, update once by hand: [see the steps](#on-042-or-older-update-once-by-hand).
+- **If an update is refused**, reinstall: `claude plugin marketplace remove kitchen-brigade` (without `--scope`, or the old copy stays), then the two commands under [Install](#install). This uninstalls the plugin from every project, so install it again in each one.
+- "No" and reminders count for all your projects. "Yes" updates the project you are in; others ask when you open them.
+- The check needs [Node.js](https://nodejs.org) 18 or newer. Without it you aren't asked, and `/kitchen:update` still works for updating.
+- Updates change the plugin, not the files kickoff already copied into your project. The changelog says when to edit those by hand.
+- Uninstalling the plugin everywhere also clears your answer.
 
 To remove it: `/plugin uninstall kitchen@kitchen-brigade`.
 
-Why: this repo uses git's newer SHA-256 format. Installing works, but Claude Code's update check doesn't confirm such repos yet. If you see an "SSH host key" message during an update, it's the fallback attempt and can be ignored.
-
 ## Changing the plugin
-Edit the files under `plugins/kitchen/`, run `claude plugin validate plugins/kitchen --strict`, and bump `version` in `plugins/kitchen/.claude-plugin/plugin.json`. Installed copies only update when the version changes.
+1. Edit the files under `plugins/kitchen/`.
+2. Run `node tests/update-check.test.js` and `claude plugin validate plugins/kitchen --strict`.
+3. Try it in a real session: `claude --plugin-dir plugins/kitchen`.
+4. Add the release to `CHANGELOG.md`, including what existing projects should edit by hand.
+5. Bump `version` in `plugins/kitchen/.claude-plugin/plugin.json`, then push. The new version number is what makes Claude ask users to update, so a push without it disturbs nobody.
+
+To undo a bad release, revert it and bump the version again: users are only offered higher numbers.
 
 ## License
 MIT

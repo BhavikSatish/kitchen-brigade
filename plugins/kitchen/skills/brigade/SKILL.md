@@ -19,7 +19,7 @@ Keep the work when any of these hold:
 |---|---|---|
 | `kitchen:cook` (Sonnet) | A well-specified piece: known files, clear acceptance, big enough to matter (roughly 50+ lines), or one that can run while the Chef does something else | The bulk runs on a cheaper model; the Chef's context stays small |
 | `kitchen:cook` for reading | A question that needs many files or web pages read (survey, research, wide search) when you only need the answer | Bulky reading stays out of the Chef's context, which is re-read every turn |
-| `kitchen:prep` (Haiku) | Mechanical work with exact instructions: close-out drafts from your notes, ticks, the same edit across many files, renames, link checks, boilerplate from a table | Cheapest model; easy to check |
+| `kitchen:prep` (Haiku) | Mechanical work with exact instructions: close-out drafts from your notes, ticks, the same edit across many files (including renaming text, not files), link checks, boilerplate from a table | Cheapest model; easy to check |
 | `kitchen:sous-chef` (Opus) | Risk, not routine: see Review | Catches mistakes before they cost rework |
 
 Run tickets in parallel only when they touch different files and no shared station: two or three at a time at most.
