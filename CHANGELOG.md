@@ -2,6 +2,25 @@
 
 Newest first. **Existing projects** says what to edit by hand, because updating the plugin doesn't change files kickoff already copied into a project.
 
+## 0.7.0
+- New, optional `/kitchen:manager`: one session per project that hands out the work. Each task runs in its own session, one at a time, so every conversation stays readable. The manager never edits files or commits, and starts nothing without your go-ahead.
+- Starting sessions needs the Claude desktop app. Elsewhere the manager gives you the brief to paste into a new session.
+- If you don't use it, nothing changes: one session still does everything.
+- **Existing projects**, only if you want to use it, in `docs/WORKFLOW.md`:
+  - Under "The kitchen", replace "The session you talk to is always the Head Chef." with:
+    ```
+    The session you talk to is always the Head Chef, except a [manager session](#manager-session-optional), which only hands out tasks.
+    ```
+  - Above "Useful phrases", add:
+    ```
+    ## Manager session (optional)
+    `/kitchen:manager` turns a session into the project's manager. It names the next task, starts a session for it after your go-ahead, and checks the commit, the tick and `docs/CURRENT_STATE.md` afterwards. It never edits files or commits. You approve the plan and give feedback in the task's own session, then return to the manager and say "next". One task at a time. Without it, one session does everything, as above.
+    ```
+  - In the "Useful phrases" table, add:
+    ```
+    | `/kitchen:manager` | Makes this session the manager: one session per task |
+    ```
+
 ## 0.6.1
 Saving tokens must not cost Claude its understanding of the project.
 - New `docs/VISION.md`: what the project is meant to be. It splits into detailed pages (art, design, code, a level, a boss) as it grows, and Claude reads the ones that fit the task.

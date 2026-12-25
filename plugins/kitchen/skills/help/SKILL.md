@@ -23,6 +23,7 @@ Show the reference below to the user as written. Then add one line: if `docs/CUR
 | `/kitchen:next-task [ID]` | Plans the next task (or the given ID) for your approval |
 | `/kitchen:close-out [ID]` | Closes out the finished change and saves it |
 | `/kitchen:status` | Where the project stands |
+| `/kitchen:manager` | Optional: makes this session a manager that runs each task in its own session, one at a time (Claude desktop app; elsewhere it gives you text to paste) |
 | `/kitchen:brigade` | Who does what: when the Chef hands off, ticket format, review by risk |
 | `/kitchen:update` | Updates this plugin, or changes its update reminders |
 | `/kitchen:help` | This page |
@@ -31,6 +32,6 @@ Show the reference below to the user as written. Then add one line: if `docs/CUR
 
 **Also say**: "idea: …" adds it to the backlog; "why is X like this?" is answered from `docs/DECISIONS.md`.
 
-**The brigade**: you talk to the Head Chef (the main session). By the `/kitchen:brigade` rules it hands tickets to `kitchen:cook` (Sonnet, builds), `kitchen:prep` (Haiku, repetitive work) and `kitchen:sous-chef` (Opus, reviews). Only the Chef saves changes, and nothing is shared without your yes.
+**The brigade**: you talk to the Head Chef (the main session; a manager session only hands out tasks). By the `/kitchen:brigade` rules it hands tickets to `kitchen:cook` (Sonnet, builds), `kitchen:prep` (Haiku, repetitive work) and `kitchen:sous-chef` (Opus, reviews). Only the Chef saves changes, and nothing is shared without your yes.
 
 **Team projects**: the extra rules are in `docs/TEAM.md`; a new teammate runs `/kitchen:join`.

@@ -28,7 +28,7 @@ Roles: **Claude** {{CLAUDE_ROLE}}, as a small team (see [The kitchen](#the-kitch
 Team project? The extra rules are in `docs/TEAM.md`.
 
 ## The kitchen
-A brigade of subagents from the `kitchen` plugin. The session you talk to is always the Head Chef.
+A brigade of subagents from the `kitchen` plugin. The session you talk to is always the Head Chef, except a [manager session](#manager-session-optional), which only hands out tasks.
 
 | Role | Model / effort | Does | May not |
 |---|---|---|---|
@@ -45,12 +45,16 @@ Kitchen rules:
 5. **Sources**: the Cook cites every real-world fact; the Sous Chef checks the citations before they are used.
 6. **Who does what**: decided per task by the `kitchen:brigade` rules: the Chef keeps small or tightly linked work, and hands off only where it saves tokens or time. Every plan says who does what and why. The Chef sets the Sous Chef's effort per ticket by those rules; that per-call choice is part of these instructions.
 
+## Manager session (optional)
+`/kitchen:manager` turns a session into the project's manager. It names the next task, starts a session for it after your go-ahead, and checks the commit, the tick and `docs/CURRENT_STATE.md` afterwards. It never edits files or commits. You approve the plan and give feedback in the task's own session, then return to the manager and say "next". One task at a time. Without it, one session does everything, as above.
+
 ## Useful phrases
 | You say | Claude does |
 |---|---|
 | "next task" or `/kitchen:next-task` | Reads state, proposes the next open task as a plan |
 | "status" or `/kitchen:status` | Summarises where the project stands |
 | "close out" or `/kitchen:close-out` | Runs step 6 now |
+| `/kitchen:manager` | Makes this session the manager: one session per task |
 | "idea: …" | Adds it to `milestones/BACKLOG.md` |
 | "why is X like this?" | Checks `DECISIONS.md` first |
 

@@ -39,7 +39,7 @@ Then start a new session: the new version loads there. If you installed the plug
 | `prep` | Haiku | repetitive, clearly defined work |
 
 - **Built to save tokens:** every turn re-reads the whole conversation, so Claude offers a fresh session when it gets long, looks up facts in a long document or PDF without reading it whole (for design and planning it does read the whole document), and shows a reviewer the whole change in one result. The Cook carries only the tools it uses.
-- **Eight skills:**
+- **Nine skills:**
 
 | Command | Does |
 |---|---|
@@ -48,12 +48,13 @@ Then start a new session: the new version loads there. If you installed the plug
 | `/kitchen:next-task [ID]` | Proposes the next task as a plan for you to approve |
 | `/kitchen:close-out [ID]` | Runs the close-out and saves the change, then asks before sharing |
 | `/kitchen:status` | Where the project stands, in a few lines |
+| `/kitchen:manager` | Optional: makes this session a manager that runs each task in its own session, one at a time (Claude desktop app; elsewhere it gives you text to paste) |
 | `/kitchen:brigade` | Who does what: when the Chef hands off, ticket format, review by risk |
 | `/kitchen:update` | Updates this plugin, or changes its update reminders |
 | `/kitchen:help` | One-screen cheat sheet: the loop, the commands, what to say |
 
 ## Before you install
-Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and eight skills in [`plugins/kitchen/`](plugins/kitchen/)) plus five scripts. `run-tests.ps1` is a template that kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. `update-check.js` runs when a session starts: it reads this plugin's version number from GitHub and sends nothing about you or your project. After "No, don't ask again" it stops contacting GitHub. `session-watch.js` runs on each message: it reads the size of the current conversation from Claude Code's own file on your machine and sends nothing anywhere. `read-doc.js` and `review-diff.js` only read files when Claude calls them. No MCP servers. The `sous-chef` reviewer is told never to change anything, but it has shell access (it needs `git diff`), so that is an instruction, not a lock. On Windows, kickoff and `/kitchen:join` write a per-machine `.claude/settings.local.json` that removes the Bash tool and keeps the PowerShell tool on, so Claude and its agents run commands and tests through PowerShell. It removes a tool; it is not a sandbox.
+Read a plugin before you install it: plugins run with your permissions. This one is Markdown (three agents and nine skills in [`plugins/kitchen/`](plugins/kitchen/)) plus five scripts. `run-tests.ps1` is a template that kickoff copies into Unity projects to run their tests headless; the plugin itself never runs it. `update-check.js` runs when a session starts: it reads this plugin's version number from GitHub and sends nothing about you or your project. After "No, don't ask again" it stops contacting GitHub. `session-watch.js` runs on each message: it reads the size of the current conversation from Claude Code's own file on your machine and sends nothing anywhere. `read-doc.js` and `review-diff.js` only read files when Claude calls them. No MCP servers. The `sous-chef` reviewer is told never to change anything, but it has shell access (it needs `git diff`), so that is an instruction, not a lock. On Windows, kickoff and `/kitchen:join` write a per-machine `.claude/settings.local.json` that removes the Bash tool and keeps the PowerShell tool on, so Claude and its agents run commands and tests through PowerShell. It removes a tool; it is not a sandbox.
 
 ## Install
 In Claude Code:
