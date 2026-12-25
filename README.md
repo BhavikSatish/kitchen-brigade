@@ -26,8 +26,9 @@ Then start a new session: the new version loads there. If you installed the plug
 
 ## What you get
 - **Plan first.** Every request is planned with you and approved before anything is built.
-- **Docs that carry the state.** `CLAUDE.md` plus `docs/`: current state (rewritten after every change), milestones with task IDs like `M02-T03`, a numbered decision log, a monthly append-only history, and real-world facts with cited sources. A new session reads `docs/CURRENT_STATE.md` and carries on where the last one stopped.
-- **A close-out after every change.** Tick the task, update state, history and decisions, commit with the task ID, and ask before pushing.
+- **Docs that carry the state.** `CLAUDE.md` plus `docs/`: current state (rewritten after every change), milestones with task IDs like `M02-T03`, a numbered decision log, a monthly append-only history, and real-world facts with cited sources. A new session reads `docs/CURRENT_STATE.md` and `docs/VISION.md` and carries on where the last one stopped.
+- **A vision that is never lost.** `docs/VISION.md` holds what the project is meant to be. When it grows, it splits into pages for art, design, code, or a single level or boss, without dropping a word, and Claude reads the pages that fit each task. Plans that go against it are flagged before anything is built.
+- **A close-out after every change.** Save what was only said in the chat. Tick the task, update state, history and decisions, commit with the task ID, and ask before pushing.
 - **A kitchen brigade of subagents:**
 
 | Role | Model | Job |
@@ -37,7 +38,7 @@ Then start a new session: the new version loads there. If you installed the plug
 | `cook` | Sonnet | one well-defined ticket: code + tests, or cited research |
 | `prep` | Haiku | repetitive, clearly defined work |
 
-- **Built to save tokens:** every turn re-reads the whole conversation, so Claude offers a fresh session when it gets long, reads only the part of a long document or PDF it needs, and shows a reviewer the whole change in one result. The Cook carries only the tools it uses.
+- **Built to save tokens:** every turn re-reads the whole conversation, so Claude offers a fresh session when it gets long, looks up facts in a long document or PDF without reading it whole (for design and planning it does read the whole document), and shows a reviewer the whole change in one result. The Cook carries only the tools it uses.
 - **Eight skills:**
 
 | Command | Does |

@@ -1,6 +1,6 @@
 # Current state
 
-_Last updated: {{DATE}} · rewrite this whole file after every change, and keep it under about 6,000 characters: it is read in every session, and details belong in the history_
+_Last updated: {{DATE}} · rewrite this whole file after every change, and aim for about 6,000 characters, because every session reads it. Move details to the history, decisions, backlog or vision before you take them out here; known problems and open questions always stay_
 
 ## Active
 - **Milestone:** [M00 Foundation](milestones/M00-foundation.md), not started.

@@ -30,14 +30,16 @@ Stack details live in the Project profile (`docs/PROJECT_PROFILE.md`, or the "Pr
 ## Fewer turns, smaller reads
 Every turn re-reads the whole conversation, so in a long session an extra turn costs more than almost anything it fetches.
 - Make independent reads, searches, edits and checks together in one turn.
-- Don't read a long document or a PDF whole. `node "${CLAUDE_PLUGIN_ROOT}/tools/read-doc.js" <file>` gives its outline with line ranges; add `--section "heading"`, `--find "text"` or, for PDFs, `--pages 3-5`.
+- **Understanding comes first.** To design, plan a milestone or judge how parts fit together, read the whole relevant document, and the vision pages for that part. The next point is for looking up facts.
+- Don't read a long document or a PDF whole to look something up. `node "${CLAUDE_PLUGIN_ROOT}/tools/read-doc.js" <file>` gives its outline with line ranges; add `--section "heading"`, `--find "text"` or, for PDFs, `--pages 3-5`.
 - `node "${CLAUDE_PLUGIN_ROOT}/tools/review-diff.js" [paths]` shows a whole git change in one result, new files included (`--commit <id>` for a saved one).
-- Close out and offer a fresh session at a natural break, before the conversation gets long.
+- Close out and offer a fresh session at a natural break, before the conversation gets long. The close-out first saves what is only in the chat.
 
 ## The ticket: short and complete
 Give the agent what it needs so it doesn't explore:
 ```
 Goal: <one sentence>
+Why: <what it is for, and the vision pages to read for this part>
 Context: <the 3–6 facts and file paths it needs, incl. the profile lines that apply; decisions that apply (D-nnn); for a long document, the heading or lines to read>
 Files: <exact files it may create or change>
 Don't: <what to leave alone>

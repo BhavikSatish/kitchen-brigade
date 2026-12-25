@@ -44,7 +44,7 @@ function watch(input, dataDir) {
     fs.writeFileSync(stateFile, JSON.stringify([...sessions.filter(([id]) => id !== input.session_id), [input.session_id, level]].slice(-20)));
   }
   if (level <= before) return '';
-  return `This conversation holds about ${Math.round(tokens / 1000)}k tokens, and every turn re-reads all of it. Do what the user asked; when that step is finished, offer once, in one line, to close out (kitchen:close-out) and continue in a fresh session: the docs carry the state. Accept a no.`;
+  return `This conversation holds about ${Math.round(tokens / 1000)}k tokens, and every turn re-reads all of it. Do what the user asked; when that step is finished, offer once, in one line, to close out (kitchen:close-out) and continue in a fresh session. The close-out must first save everything that is only in this chat (ideas, choices, preferences, how things should look, feel or behave), because the next session knows only the docs. Accept a no.`;
 }
 
 if (require.main === module) {

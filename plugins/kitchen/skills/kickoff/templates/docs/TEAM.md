@@ -17,4 +17,5 @@ Your name and preferences live in your own `CLAUDE.local.md`, which is never sha
 5. **Name your entries.** History entries and decisions end their title with `@name`. History is append-only: when a sync brings two new entries, keep both, in date order.
 6. **Lock what can't be merged.** Before editing a file that can't be merged (the profile lists them), lock it. If someone else holds the lock, stop and tell the user who. Unlock after sharing.
 7. **Share small and often**, always with the user's yes. If a share is refused because others shared first: sync, then ask again. Conflicts in `docs/`: Claude keeps both sides by these rules and shows you the result. Conflicts in any other file: Claude stops and asks you.
-8. **Personal vs shared.** Rules for everyone go in `CLAUDE.md`; personal preferences go in your own `CLAUDE.local.md`.
+8. **One vision.** Before working on a part, read the pages in the `VISION.md` index that fit it. A change of meaning needs the yes of the person who approves plans for that area.
+9. **Personal vs shared.** Rules for everyone go in `CLAUDE.md`; personal preferences go in your own `CLAUDE.local.md`.

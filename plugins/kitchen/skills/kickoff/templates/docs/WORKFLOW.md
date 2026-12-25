@@ -4,9 +4,9 @@ Roles: **Claude** {{CLAUDE_ROLE}}, as a small team (see [The kitchen](#the-kitch
 <!-- e.g. Claude "does most of the work: code, tests and editor work"; You "decide, review and playtest — only you can judge whether it feels right" -->
 
 ## The loop
-1. **Session start**: Claude reads `CLAUDE.md` → `docs/CURRENT_STATE.md` → the active milestone file, then says which task is next.
+1. **Session start**: Claude reads `CLAUDE.md` → `docs/CURRENT_STATE.md` → `docs/VISION.md` → the active milestone file, then says which task is next.
 2. **Pick a task** by ID (e.g. `M02-T03`), or say "next task" (`/kitchen:next-task`).
-   - **Every** request gets a plan first (plan mode): options, recommendation, open questions. Nothing is built until you approve it.
+   - **Every** request gets a plan first (plan mode): options, recommendation, open questions, and how it serves the vision (`docs/VISION.md` and the pages that fit the task). Nothing is built until you approve it.
 3. **Build** a small vertical slice: the logic and its test first, then the parts that need a station (see the Project profile, `docs/PROJECT_PROFILE.md`).
 4. **Verify**: Claude runs the profile's build and test checks and fixes what fails. Then Claude gives you a short **review checklist**: what to do, what to look for.
 5. **Your feedback**: reply in this format so it can be acted on directly:
@@ -14,6 +14,7 @@ Roles: **Claude** {{CLAUDE_ROLE}}, as a small team (see [The kitchen](#the-kitch
    > **Happened:** what you saw
    > **Expected:** what should have happened
 6. **Close-out after every change** (never skipped; `/kitchen:close-out`):
+   - [ ] save anything we discussed that is not in the docs yet: ideas, choices, preferences, how a part should look, feel or behave
    - [ ] tick the task in its milestone file
    - [ ] rewrite `docs/CURRENT_STATE.md`
    - [ ] append an entry to `docs/history/YYYY-MM.md`
@@ -22,7 +23,7 @@ Roles: **Claude** {{CLAUDE_ROLE}}, as a small team (see [The kitchen](#the-kitch
    - Sharing (push, submit) only when you say so: Claude asks after each close-out.
 7. **Real-world facts**: every fact or number about the real world goes in `docs/reference/` with its source. No source → marked *unverified* and not treated as final.
 8. **Long sessions**: every turn re-reads the whole conversation, so long ones cost the most. When it gets long, Claude offers a close-out and you start a fresh session. The docs carry the state; nothing is lost.
-9. **Fewer turns**: Claude makes independent reads, searches and checks together, and reads only the part of a long document it needs.
+9. **Fewer turns**: Claude makes independent reads, searches and checks together, and looks up facts without reading a whole long document. For design and planning it reads the whole relevant document: understanding comes before saving tokens.
 
 Team project? The extra rules are in `docs/TEAM.md`.
 
@@ -37,7 +38,7 @@ A brigade of subagents from the `kitchen` plugin. The session you talk to is alw
 | **Prep** (`kitchen:prep`) | Haiku, low | Clearly defined, repetitive work: close-out drafts from the Chef's notes, ticking tasks, boilerplate from a table, renaming text across files, searches, link checks | Design decisions, stations, web, commit |
 
 Kitchen rules:
-1. **Tickets**: the Chef gives each agent a written ticket: goal, the exact files it may touch, acceptance (which checks must pass), station yes/no. Two agents never touch the same file.
+1. **Tickets**: the Chef gives each agent a written ticket: goal, why it matters and the vision pages that apply, the exact files it may touch, acceptance (which checks must pass), station yes/no. Two agents never touch the same file.
 2. **One agent per station**: a station is anything only one agent may use at a time (listed in the Project profile). The Chef holds them by default and hands one out per ticket; the holder finishes its checks before handing it back. Stations that work through MCP tools stay with the Chef.
 3. **The pass**: nothing reaches you until the Chef has verified it (the profile's build and test checks) and, where the risk calls for it, the Sous Chef has reviewed it.
 4. **Only the Chef saves changes to version control**; sharing still needs your yes.

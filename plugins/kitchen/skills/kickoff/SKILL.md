@@ -26,6 +26,7 @@ Read what is there: root files, any README, `CLAUDE.md`, `docs/`, project or pac
 Use AskUserQuestion, at most 4 questions per round, 2–3 rounds. Cover:
 1. **Goal**: what it is, who it is for, what "done" looks or feels like.
 2. **Quality bar**: throwaway prototype, hobby, something to release, or as real as possible. What wins when quality and speed conflict?
+   **Vision**, for `docs/VISION.md`: the experience in their words, the 3–5 things that matter most in order, what it must *not* become, where it goes later, and works to learn from. Ask about these in a round of their own, and note any detail about a level, character, system or look. Write only what the user said; mark gaps *open*.
 3. **Stack**: engine, framework or tools and versions, operating system, or "help me choose".
 4. **Who does what**: what the user does (decide, review, playtest, write, draw…) and what Claude does.
 5. **Real-world facts**: does it depend on facts that must be right (data, rules, specs, prices)? Those get cited sources in `docs/reference/`.
@@ -47,7 +48,7 @@ Write the **Project profile**. It goes into `docs/PROJECT_PROFILE.md`, not `CLAU
 - **Version control**: for git, copy `profiles/git.md` into the profile and fill it in. Any other tool isn't tested with this plugin yet: say so, research the same lines with sources, and mark every one *to verify*.
 - **Non-code work** (writing, research, design): name the tools and files instead, and leave out headings that don't apply.
 
-Then show the plan in one message: milestones, profile, files to create (step 5), first decisions. Use plan mode if available. Wait for approval.
+Then show the plan in one message: the vision in full, milestones, profile, files to create (step 5), first decisions. Use plan mode if available. Wait for approval.
 
 ## 5. Scaffold
 Copy each template, replace every `{{PLACEHOLDER}}`, delete the template comments (`<!-- … -->`).
@@ -59,6 +60,7 @@ Copy each template, replace every `{{PLACEHOLDER}}`, delete the template comment
 | `profiles/run-tests.ps1` | `tools/run-tests.ps1`, Unity projects only |
 | PowerShell-only settings (step 4 "Shell") | `.claude/settings.local.json`, Windows only. Merge: add `"Bash"` to any existing `permissions.deny` list, keep every other key; if `CLAUDE_CODE_USE_POWERSHELL_TOOL` is already set to another value, ask first. Check version control ignores the file. Tell the user it applies from the next session. |
 | `templates/docs/README.md` | `docs/README.md` with the milestone table |
+| `templates/docs/VISION.md` | `docs/VISION.md`, following its own "How this grows" rules if the user already described parts in depth |
 | `templates/docs/WORKFLOW.md` | `docs/WORKFLOW.md`, Roles from "who does what" |
 | `templates/docs/CURRENT_STATE.md` | `docs/CURRENT_STATE.md` |
 | `templates/docs/DECISIONS.md` | `docs/DECISIONS.md` |
@@ -96,4 +98,4 @@ If yes, write `.claude/settings.json`. It is shared through version control, unl
 Tell the user that collaborators accept the folder's trust dialog, then run `/plugin install kitchen@kitchen-brigade` once.
 
 ## 8. Hand over
-In a few lines: what was created; that every session starts by reading `docs/CURRENT_STATE.md`; that `/kitchen:next-task` proposes the first task. Recommend running the main session (the Head Chef) on the strongest model at high effort. Team: teammates install the plugin, then run `/kitchen:join`.
+In a few lines: what was created; that every session starts by reading `docs/CURRENT_STATE.md` and `docs/VISION.md`; that `/kitchen:next-task` proposes the first task. Recommend running the main session (the Head Chef) on the strongest model at high effort. Team: teammates install the plugin, then run `/kitchen:join`.

@@ -3,6 +3,7 @@
 | File | What it is | When it changes |
 |---|---|---|
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Where the project is right now and what's next | Rewritten after every change |
+| [VISION.md](VISION.md) | What the project is meant to be, with an index of detailed pages in `vision/` | When the user changes or adds to the vision |
 | [PROJECT_PROFILE.md](PROJECT_PROFILE.md) | Stack details: editor, build and test, stations, version control, traps | When the setup changes |
 | [WORKFLOW.md](WORKFLOW.md) | How we work together (you + Claude) | When the process changes |
 | [DECISIONS.md](DECISIONS.md) | Why things are the way they are | When a decision is made |

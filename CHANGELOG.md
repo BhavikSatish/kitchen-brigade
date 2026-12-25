@@ -2,6 +2,17 @@
 
 Newest first. **Existing projects** says what to edit by hand, because updating the plugin doesn't change files kickoff already copied into a project.
 
+## 0.6.1
+Saving tokens must not cost Claude its understanding of the project.
+- New `docs/VISION.md`: what the project is meant to be. It splits into detailed pages (art, design, code, a level, a boss) as it grows, and Claude reads the ones that fit the task.
+- Every plan says how it serves the vision, and flags a conflict before anything is built.
+- When the vision doesn't cover how something should look, feel or behave, Claude asks what you have in mind before it offers a design. Ask for ideas if you want some.
+- The close-out first saves what was only said in the chat: ideas, choices, rejected options and preferences.
+- Detail is moved out of `CURRENT_STATE.md`, never deleted. Its size is a guide, not a limit.
+- For design and planning, Claude and the agents read whole documents; partial reading is for looking up facts.
+- **Existing projects:** `/kitchen:next-task` offers once to draft the vision page with you. After a yes, also add this under "Rules" in `CLAUDE.md`, so that requests made without `/kitchen:next-task` follow the vision too:
+  > **The vision guides every plan.** Before you plan or change a part (a level, a boss, a system, a look), open `docs/VISION.md` first, then only the pages its index lists for that part; leave the others closed. If no page or line says how that part should look, feel or behave, ask the user what they have in mind and stop there: offer no design until they answer, unless they ask you for ideas. If the request conflicts with the vision, say so first. Only the user changes what the vision means.
+
 ## 0.6.0
 Less re-reading and fewer turns, based on measurements of a real project.
 - When a conversation passes about 150,000 tokens, Claude offers a close-out and a fresh session.
